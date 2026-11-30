@@ -1,19 +1,29 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
-import { fetchHealthStatus, HealthResponse } from '@/lib/api';
+import { fetchHealthStatus, fetchObservabilityMetrics, HealthResponse, ObservabilityMetrics } from '../lib/api';
 
 export default function StatusDashboard() {
   const [health, setHealth] = useState<HealthResponse | null>(null);
+  const [metrics, setMetrics] = useState<ObservabilityMetrics | null>(null);
   const [loading, setLoading] = useState<boolean>(true);
   const [lastUpdated, setLastUpdated] = useState<Date>(new Date());
 
   const checkStatus = async () => {
     setLoading(true);
-    const data = await fetchHealthStatus();
-    setHealth(data);
-    setLoading(false);
-    setLastUpdated(new Date());
+    try {
+      const [healthData, metricsData] = await Promise.all([
+        fetchHealthStatus().catch(() => null),
+        fetchObservabilityMetrics().catch(() => null),
+      ]);
+      setHealth(healthData);
+      setMetrics(metricsData);
+    } catch (e) {
+      console.error('Failed to probe health or observability metrics:', e);
+    } finally {
+      setLoading(false);
+      setLastUpdated(new Date());
+    }
   };
 
   useEffect(() => {
@@ -134,6 +144,48 @@ export default function StatusDashboard() {
           </p>
         </div>
       </div>
+
+      {/* Operational Queue & Observability Telemetry */}
+      {metrics && (
+        <div style={{ marginTop: '1.5rem', paddingTop: '1.25rem', borderTop: '1px solid var(--border-color)' }}>
+          <h3 style={{ fontSize: '0.9rem', fontWeight: 600, color: 'var(--color-ink-primary)', marginBottom: '0.75rem', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
+            Production Queue Observability & Health
+          </h3>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '1rem' }}>
+            <div style={{ background: 'rgba(255, 255, 255, 0.02)', padding: '0.85rem', borderRadius: '0.5rem', border: '1px solid var(--border-color)' }}>
+              <div style={{ fontSize: '0.7rem', color: 'var(--text-muted)' }}>Ingestion Success Rate</div>
+              <div style={{ fontSize: '1.25rem', fontWeight: 700, color: '#10b981' }}>{metrics.documents.success_rate_pct}%</div>
+              <div style={{ fontSize: '0.7rem', color: 'var(--text-secondary)' }}>{metrics.documents.total} Total Records</div>
+            </div>
+
+            <div style={{ background: 'rgba(255, 255, 255, 0.02)', padding: '0.85rem', borderRadius: '0.5rem', border: '1px solid var(--border-color)' }}>
+              <div style={{ fontSize: '0.7rem', color: 'var(--text-muted)' }}>Outbox Pending Queue</div>
+              <div style={{ fontSize: '1.25rem', fontWeight: 700 }}>{metrics.search_outbox_queue.pending_events}</div>
+              <div style={{ fontSize: '0.7rem', color: 'var(--text-secondary)' }}>{metrics.search_outbox_queue.in_flight_processing} in-flight</div>
+            </div>
+
+            <div style={{ background: 'rgba(255, 255, 255, 0.02)', padding: '0.85rem', borderRadius: '0.5rem', border: '1px solid var(--border-color)' }}>
+              <div style={{ fontSize: '0.7rem', color: 'var(--text-muted)' }}>Dead-Letter Queue</div>
+              <div style={{ fontSize: '1.25rem', fontWeight: 700, color: metrics.search_outbox_queue.dead_letter_quarantined > 0 ? '#f43f5e' : '#10b981' }}>
+                {metrics.search_outbox_queue.dead_letter_quarantined}
+              </div>
+              <div style={{ fontSize: '0.7rem', color: 'var(--text-secondary)' }}>
+                {metrics.search_outbox_queue.queue_healthy ? 'Queue Healthy' : 'Action Required'}
+              </div>
+            </div>
+
+            <div style={{ background: 'rgba(255, 255, 255, 0.02)', padding: '0.85rem', borderRadius: '0.5rem', border: '1px solid var(--border-color)' }}>
+              <div style={{ fontSize: '0.7rem', color: 'var(--text-muted)' }}>Elasticsearch Derived Index</div>
+              <div style={{ fontSize: '1.1rem', fontWeight: 600, color: metrics.elasticsearch_cluster.is_connected ? '#10b981' : '#f59e0b' }}>
+                {metrics.elasticsearch_cluster.is_connected ? 'SYNCHRONIZED' : 'POSTGRES FALLBACK'}
+              </div>
+              <div style={{ fontSize: '0.7rem', color: 'var(--text-secondary)' }}>
+                {metrics.elasticsearch_cluster.status}
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
 
       <div style={{ marginTop: '1rem', paddingTop: '1rem', borderTop: '1px solid var(--border-color)', display: 'flex', justifyContent: 'space-between', fontSize: '0.75rem', color: 'var(--text-muted)' }}>
         <span>Environment: <strong>{health?.environment || 'development'}</strong></span>

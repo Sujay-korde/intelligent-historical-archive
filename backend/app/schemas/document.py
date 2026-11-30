@@ -36,6 +36,8 @@ class DocumentMediaAssetResponse(BaseModel):
 
 class DocumentSummaryResponse(BaseModel):
     id: UUID
+    institution_id: Optional[UUID] = None
+    batch_id: Optional[UUID] = None
     source: str
     source_id: str
     title: str
@@ -45,6 +47,14 @@ class DocumentSummaryResponse(BaseModel):
     status: str
     processing_stage: str
     quality_score: float = 0.0
+
+    # Tenancy and Rights Governance
+    access_level: str = "RESTRICTED"
+    license: str = "RESTRICTED_RIGHTS_RESERVED"
+    rights_statement: Optional[str] = None
+    verification_status: str = "UNVERIFIED"
+    embargo_until: Optional[datetime] = None
+
     created_at: datetime
     updated_at: datetime
 

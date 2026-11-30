@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import { ShieldCheck, Sparkles, Database, ExternalLink, Calendar, MapPin, User, Tag, Hash } from 'lucide-react';
+import { ShieldCheck, Sparkles, Database, ExternalLink, Calendar, MapPin, User, Tag, Hash, Lock, AlertCircle, Edit3 } from 'lucide-react';
 import { DocumentDetailResponse } from '../lib/api';
 
 interface MetadataProvenanceProps {
@@ -241,6 +241,122 @@ export default function MetadataProvenance({ doc }: MetadataProvenanceProps) {
             768 float32 dense embeddings via pgvector
           </dd>
         </dl>
+      </section>
+
+      {/* 3. Analytical Assessment Frameworks (PASSIONIT, PRUTL, KALKI, AIDHARMA) */}
+      <section
+        className="archival-panel"
+        style={{
+          padding: '1.4rem 1.6rem',
+        }}
+      >
+        <div
+          style={{
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            borderBottom: '1px solid var(--color-paper-border)',
+            paddingBottom: '0.65rem',
+            marginBottom: '1rem',
+          }}
+        >
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
+            <Lock size={16} color="var(--color-accent-oxblood)" />
+            <h3
+              style={{
+                fontSize: '0.85rem',
+                fontWeight: 600,
+                textTransform: 'uppercase',
+                letterSpacing: '0.05em',
+                color: 'var(--color-ink-primary)',
+              }}
+            >
+              Analytical Assessment Frameworks
+            </h3>
+          </div>
+          <span
+            style={{
+              fontSize: '0.7rem',
+              fontWeight: 600,
+              padding: '0.15rem 0.45rem',
+              borderRadius: 'var(--radius-full)',
+              backgroundColor: '#FEF3C7',
+              color: '#B45309',
+            }}
+          >
+            RUBRICS PENDING
+          </span>
+        </div>
+
+        {/* Evaluation Disclaimer Banner */}
+        <div
+          style={{
+            padding: '0.75rem 1rem',
+            borderRadius: 'var(--radius-sm)',
+            backgroundColor: 'var(--color-paper-surface)',
+            border: '1px solid var(--color-paper-border)',
+            marginBottom: '1rem',
+            fontSize: '0.8rem',
+            color: 'var(--color-ink-secondary)',
+            display: 'flex',
+            alignItems: 'flex-start',
+            gap: '0.5rem',
+            lineHeight: 1.45,
+          }}
+        >
+          <AlertCircle size={15} color="#D97706" style={{ marginTop: '0.15rem', flexShrink: 0 }} />
+          <span>
+            <strong>Scoring Gated:</strong> Official evaluation dimensions, weights, scales, and mathematical formulas for PASSIONIT, PRUTL, KALKI, and AIDHARMA are currently pending evaluator specification. Execution remains strictly disabled to prevent unverified scores.
+          </span>
+        </div>
+
+        {/* 4 Framework Status Cards */}
+        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.75rem' }}>
+          {[
+            { code: 'PASSIONIT', name: 'Passion & Narrative Impact' },
+            { code: 'PRUTL', name: 'Provenance & Reliability Trust' },
+            { code: 'KALKI', name: 'Temporal Significance & Epoch' },
+            { code: 'AIDHARMA', name: 'Archival Integrity & Ethics' },
+          ].map((fw) => (
+            <div
+              key={fw.code}
+              style={{
+                padding: '0.65rem 0.85rem',
+                backgroundColor: 'var(--color-paper-surface)',
+                border: '1px solid var(--color-paper-border)',
+                borderRadius: 'var(--radius-sm)',
+                fontSize: '0.775rem',
+              }}
+            >
+              <div style={{ fontWeight: 600, color: 'var(--color-ink-primary)' }}>{fw.code}</div>
+              <div style={{ color: 'var(--color-ink-muted)', fontSize: '0.725rem', marginTop: '0.15rem' }}>
+                {fw.name}
+              </div>
+              <div style={{ color: '#B45309', fontSize: '0.7rem', marginTop: '0.35rem', fontWeight: 500 }}>
+                Status: Blocked (No Rubric)
+              </div>
+            </div>
+          ))}
+        </div>
+
+        {/* HITL Curation Shortcut */}
+        <div style={{ marginTop: '1.25rem', borderTop: '1px solid var(--color-paper-border)', paddingTop: '1rem' }}>
+          <a
+            href="/curate"
+            className="btn-archival"
+            style={{
+              fontSize: '0.8rem',
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '0.35rem',
+              width: '100%',
+              justifyContent: 'center',
+            }}
+          >
+            <Edit3 size={14} />
+            <span>Open Human-in-the-Loop Curation Queue →</span>
+          </a>
+        </div>
       </section>
     </div>
   );

@@ -12,7 +12,7 @@ def test_alembic_config_and_script_discovery():
     script = ScriptDirectory.from_config(alembic_cfg)
     heads = script.get_heads()
     assert len(heads) == 1
-    assert heads[0] == "002_vector_768_dim"
+    assert heads[0] == "005_cultural_assessments"
 
 
 def test_pgvector_model_vector_dimension():

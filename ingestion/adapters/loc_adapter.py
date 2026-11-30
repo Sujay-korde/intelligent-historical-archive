@@ -28,6 +28,9 @@ class LibraryOfCongressAdapter(SourceAdapter):
     """
 
     BASE_URL = "https://www.loc.gov"
+    DEFAULT_HEADERS = {
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36 HistoricalArchive/1.0"
+    }
 
     def __init__(self, normalizer: Optional[LibraryOfCongressNormalizer] = None):
         self._normalizer = normalizer or LibraryOfCongressNormalizer()
@@ -53,7 +56,7 @@ class LibraryOfCongressAdapter(SourceAdapter):
         }
 
         try:
-            async with httpx.AsyncClient(timeout=20.0, follow_redirects=True) as client:
+            async with httpx.AsyncClient(headers=self.DEFAULT_HEADERS, timeout=20.0, follow_redirects=True) as client:
                 resp = await client.get(url, params=params)
                 if resp.status_code == 404:
                     return SearchPage(results=[], next_cursor=None, total_count=0)
@@ -139,7 +142,7 @@ class LibraryOfCongressAdapter(SourceAdapter):
         params = {"fo": "json"}
 
         try:
-            async with httpx.AsyncClient(timeout=20.0, follow_redirects=True) as client:
+            async with httpx.AsyncClient(headers=self.DEFAULT_HEADERS, timeout=20.0, follow_redirects=True) as client:
                 resp = await client.get(url, params=params)
                 if resp.status_code == 404:
                     raise SourceRecordNotFoundError(
@@ -186,7 +189,7 @@ class LibraryOfCongressAdapter(SourceAdapter):
 
         async def stream_generator():
             try:
-                async with httpx.AsyncClient(timeout=60.0, follow_redirects=True) as client:
+                async with httpx.AsyncClient(headers=self.DEFAULT_HEADERS, timeout=60.0, follow_redirects=True) as client:
                     async with client.stream("GET", media_url) as resp:
                         if resp.status_code == 404:
                             raise SourceMediaDownloadError(

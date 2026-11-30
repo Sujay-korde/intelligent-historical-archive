@@ -27,6 +27,9 @@ import {
   validateDeposit,
   uploadRecord,
   importExternalRecord,
+  uploadBatchPackage,
+  retryBatch,
+  seedCulturalDataset,
   DepositValidationResponse,
   IngestResponse,
 } from '../../lib/api';
@@ -69,7 +72,7 @@ const INDIAN_HISTORICAL_PRESETS = [
 
 export default function DepositPage() {
   const router = useRouter();
-  const [activeTab, setActiveTab] = useState<'upload' | 'external'>('external');
+  const [activeTab, setActiveTab] = useState<'upload' | 'external' | 'batch'>('external');
 
   // External Ingestion State
   const [externalSourceId, setExternalSourceId] = useState('');
@@ -87,6 +90,53 @@ export default function DepositPage() {
   const [language, setLanguage] = useState('English');
   const [description, setDescription] = useState('');
   const [uploadValidation, setUploadValidation] = useState<DepositValidationResponse | null>(null);
+
+  // Batch Ingestion State
+  const [batchFile, setBatchFile] = useState<File | null>(null);
+  const [isUploadingBatch, setIsUploadingBatch] = useState(false);
+  const [batchResult, setBatchResult] = useState<any | null>(null);
+  const [isSeedingCultural, setIsSeedingCultural] = useState(false);
+  const [culturalSeedResult, setCulturalSeedResult] = useState<any | null>(null);
+
+  const handleSeedCultural = async () => {
+    setIsSeedingCultural(true);
+    setCulturalSeedResult(null);
+    try {
+      const summary = await seedCulturalDataset();
+      setCulturalSeedResult(summary);
+    } catch (e: any) {
+      alert(`Cultural dataset seeding failed: ${e.message}`);
+    } finally {
+      setIsSeedingCultural(false);
+    }
+  };
+
+  const handleUploadBatch = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!batchFile) return;
+    setIsUploadingBatch(true);
+    setBatchResult(null);
+    try {
+      const formData = new FormData();
+      formData.append('file', batchFile);
+      const res = await uploadBatchPackage(formData);
+      setBatchResult(res);
+    } catch (e: any) {
+      alert(`Batch package ingestion failed: ${e.message}`);
+    } finally {
+      setIsUploadingBatch(false);
+    }
+  };
+
+  const handleRetryBatch = async (batchId: string) => {
+    try {
+      const res = await retryBatch(batchId);
+      setBatchResult((prev: any) => ({ ...prev, ...res }));
+      alert('Batch retry queued successfully.');
+    } catch (e: any) {
+      alert(`Retry failed: ${e.message}`);
+    }
+  };
 
   // Ingestion Pipeline Execution State
   const [isProcessing, setIsProcessing] = useState(false);
@@ -369,7 +419,86 @@ export default function DepositPage() {
               <UploadCloud size={16} />
               <span>Deposit Physical / Digital Asset</span>
             </button>
+
+            <button
+              type="button"
+              onClick={() => {
+                setActiveTab('batch');
+                setErrorMessage(null);
+                setIngestResult(null);
+              }}
+              style={{
+                padding: '0.75rem 1.5rem',
+                fontSize: '0.95rem',
+                fontWeight: 600,
+                backgroundColor: 'transparent',
+                border: 'none',
+                borderBottom: activeTab === 'batch' ? '3px solid var(--color-accent-oxblood)' : '3px solid transparent',
+                color: activeTab === 'batch' ? 'var(--color-accent-oxblood)' : 'var(--color-ink-muted)',
+                cursor: 'pointer',
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '0.5rem',
+                marginBottom: '-2px',
+                transition: 'all 0.15s ease',
+              }}
+            >
+              <Layers size={16} />
+              <span>Institutional Batch Package (.zip)</span>
+            </button>
           </div>
+
+          {/* Quick Cultural Seed Action */}
+          <div
+            style={{
+              padding: '0.9rem 1.25rem',
+              backgroundColor: 'var(--color-paper-surface)',
+              border: '1px solid var(--color-paper-border)',
+              borderRadius: 'var(--radius-sm)',
+              marginBottom: '1.75rem',
+              display: 'flex',
+              justifyContent: 'space-between',
+              alignItems: 'center',
+            }}
+          >
+            <div>
+              <strong style={{ fontSize: '0.85rem', color: 'var(--color-ink-primary)', display: 'block' }}>
+                Cultural Intelligence Expansion: Music, Performing Arts & Visual Arts
+              </strong>
+              <span style={{ fontSize: '0.75rem', color: 'var(--color-ink-muted)' }}>
+                Seed verified Carnatic vocal, Hindustani shehnai, Kathakali manuscripts, Bharatanatyam treatises, and Chola bronzes.
+              </span>
+            </div>
+            <button
+              type="button"
+              disabled={isSeedingCultural}
+              onClick={handleSeedCultural}
+              className="btn-archival btn-oxblood"
+              style={{ fontSize: '0.8rem', padding: '0.45rem 0.95rem', display: 'inline-flex', alignItems: 'center', gap: '0.4rem' }}
+            >
+              <Sparkles size={14} />
+              <span>{isSeedingCultural ? 'Seeding Collection...' : 'Seed Verified Cultural Dataset'}</span>
+            </button>
+          </div>
+
+          {culturalSeedResult && (
+            <div
+              style={{
+                padding: '1rem 1.25rem',
+                backgroundColor: '#F0FDF4',
+                border: '1px solid #86EFAC',
+                borderRadius: 'var(--radius-sm)',
+                marginBottom: '1.75rem',
+                fontSize: '0.85rem',
+                color: '#166534',
+              }}
+            >
+              <strong>Cultural Heritage Dataset Ingested Successfully:</strong>
+              <div style={{ marginTop: '0.35rem' }}>
+                Total Items: {culturalSeedResult.total_items_in_collection} • Newly Ingested: {culturalSeedResult.newly_ingested_count} • Duplicates Deduplicated: {culturalSeedResult.duplicate_skipped_count} • Completeness: {culturalSeedResult.average_metadata_completeness_pct}%
+              </div>
+            </div>
+          )}
 
           {/* Error Banner */}
           {errorMessage && (
@@ -1115,6 +1244,171 @@ export default function DepositPage() {
                 </button>
               </div>
             </form>
+          )}
+
+          {/* TAB 3: Institutional Batch Package Deposit */}
+          {activeTab === 'batch' && (
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '2rem' }}>
+              <div
+                style={{
+                  padding: '1.25rem 1.5rem',
+                  backgroundColor: 'var(--color-paper-surface)',
+                  border: '1px solid var(--color-paper-border)',
+                  borderRadius: 'var(--radius-sm)',
+                }}
+              >
+                <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.4rem' }}>
+                  <ShieldCheck size={18} color="var(--color-accent-oxblood)" />
+                  <strong style={{ fontSize: '0.95rem', color: 'var(--color-ink-primary)' }}>
+                    Standardized Ingestion Package Specification
+                  </strong>
+                </div>
+                <p style={{ fontSize: '0.85rem', color: 'var(--color-ink-muted)', lineHeight: 1.5 }}>
+                  Supports <strong>RFC 8493 BagIt</strong> packages with SHA-256 manifests and <strong>Institutional Manifest batches</strong> (containing <code>manifest.json</code> or <code>manifest.csv</code>). Safe decompression guards defend against zip-slip traversal and expansion bombs.
+                </p>
+              </div>
+
+              <form onSubmit={handleUploadBatch} style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
+                <div
+                  style={{
+                    border: '2px dashed var(--color-paper-border)',
+                    borderRadius: 'var(--radius-md)',
+                    padding: '3rem 2rem',
+                    textAlign: 'center',
+                    backgroundColor: batchFile ? 'var(--color-accent-oxblood-subtle)' : '#FFFFFF',
+                    cursor: 'pointer',
+                    transition: 'all 0.15s ease',
+                  }}
+                  onClick={() => document.getElementById('batch-file-input')?.click()}
+                >
+                  <input
+                    id="batch-file-input"
+                    type="file"
+                    accept=".zip,.tar.gz"
+                    onChange={(e) => setBatchFile(e.target.files?.[0] || null)}
+                    style={{ display: 'none' }}
+                  />
+                  <Layers size={36} color="var(--color-accent-oxblood)" style={{ margin: '0 auto 1rem' }} />
+                  <h4 style={{ fontSize: '1.1rem', fontWeight: 600, color: 'var(--color-ink-primary)', marginBottom: '0.35rem' }}>
+                    {batchFile ? batchFile.name : 'Select Archive Package (.zip, .tar.gz)'}
+                  </h4>
+                  <p style={{ fontSize: '0.85rem', color: 'var(--color-ink-muted)' }}>
+                    {batchFile
+                      ? `${(batchFile.size / 1024 / 1024).toFixed(2)} MB • Ready for Ingestion`
+                      : 'Drag & drop institutional deposit package or click to browse'}
+                  </p>
+                </div>
+
+                <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
+                  <button
+                    type="submit"
+                    disabled={isUploadingBatch || !batchFile}
+                    className="btn-archival btn-oxblood"
+                    style={{
+                      padding: '0.75rem 1.75rem',
+                      fontSize: '0.95rem',
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      gap: '0.5rem',
+                    }}
+                  >
+                    {isUploadingBatch ? (
+                      <>
+                        <Loader2 size={16} className="animate-spin" />
+                        <span>Validating & Ingesting Package...</span>
+                      </>
+                    ) : (
+                      <>
+                        <UploadCloud size={16} />
+                        <span>Upload & Process Batch</span>
+                      </>
+                    )}
+                  </button>
+                </div>
+              </form>
+
+              {/* Batch Processing Result */}
+              {batchResult && (
+                <div
+                  style={{
+                    padding: '1.5rem',
+                    borderRadius: 'var(--radius-sm)',
+                    backgroundColor: batchResult.status === 'READY' ? '#F0FDF4' : '#FFFBEB',
+                    border: `1px solid ${batchResult.status === 'READY' ? '#86EFAC' : '#FCD34D'}`,
+                  }}
+                >
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.75rem' }}>
+                    <h3 className="font-display" style={{ fontSize: '1.2rem', color: 'var(--color-ink-primary)' }}>
+                      Batch Result: {batchResult.status}
+                    </h3>
+                    <span style={{ fontSize: '0.75rem', fontWeight: 600, color: 'var(--color-ink-muted)' }}>
+                      Batch ID: {batchResult.batch_id}
+                    </span>
+                  </div>
+
+                  <p style={{ fontSize: '0.9rem', color: 'var(--color-ink-secondary)', marginBottom: '1rem' }}>
+                    {batchResult.message}
+                  </p>
+
+                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '1rem', marginBottom: '1rem' }}>
+                    <div style={{ padding: '0.75rem', backgroundColor: '#FFFFFF', borderRadius: 'var(--radius-sm)' }}>
+                      <div style={{ fontSize: '0.75rem', color: 'var(--color-ink-muted)' }}>Total Records</div>
+                      <div style={{ fontSize: '1.25rem', fontWeight: 700 }}>{batchResult.total_records}</div>
+                    </div>
+                    <div style={{ padding: '0.75rem', backgroundColor: '#FFFFFF', borderRadius: 'var(--radius-sm)' }}>
+                      <div style={{ fontSize: '0.75rem', color: 'var(--color-ink-muted)' }}>Processed</div>
+                      <div style={{ fontSize: '1.25rem', fontWeight: 700, color: '#166534' }}>{batchResult.processed_records}</div>
+                    </div>
+                    <div style={{ padding: '0.75rem', backgroundColor: '#FFFFFF', borderRadius: 'var(--radius-sm)' }}>
+                      <div style={{ fontSize: '0.75rem', color: 'var(--color-ink-muted)' }}>Failed</div>
+                      <div style={{ fontSize: '1.25rem', fontWeight: 700, color: batchResult.failed_records > 0 ? '#991B1B' : '#166534' }}>
+                        {batchResult.failed_records}
+                      </div>
+                    </div>
+                    <div style={{ padding: '0.75rem', backgroundColor: '#FFFFFF', borderRadius: 'var(--radius-sm)' }}>
+                      <div style={{ fontSize: '0.75rem', color: 'var(--color-ink-muted)' }}>Package Format</div>
+                      <div style={{ fontSize: '1.1rem', fontWeight: 600, textTransform: 'uppercase' }}>{batchResult.package_format}</div>
+                    </div>
+                  </div>
+
+                  {/* Partial Failure Isolation & Error Summary */}
+                  {batchResult.error_summary && batchResult.error_summary.length > 0 && (
+                    <div style={{ marginTop: '1rem', borderTop: '1px solid var(--color-paper-border)', paddingTop: '1rem' }}>
+                      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.5rem' }}>
+                        <strong style={{ fontSize: '0.85rem', color: '#991B1B' }}>
+                          Record-Level Errors ({batchResult.error_summary.length})
+                        </strong>
+                        <button
+                          type="button"
+                          onClick={() => handleRetryBatch(batchResult.batch_id)}
+                          className="btn-archival"
+                          style={{ fontSize: '0.75rem', padding: '0.35rem 0.75rem' }}
+                        >
+                          Retry Failed Records
+                        </button>
+                      </div>
+
+                      <div style={{ display: 'flex', flexDirection: 'column', gap: '0.4rem' }}>
+                        {batchResult.error_summary.map((err: any, idx: number) => (
+                          <div
+                            key={idx}
+                            style={{
+                              padding: '0.5rem 0.75rem',
+                              backgroundColor: '#FEF2F2',
+                              borderRadius: 'var(--radius-sm)',
+                              fontSize: '0.8rem',
+                              color: '#991B1B',
+                            }}
+                          >
+                            <strong>[{err.error_type || 'ERROR'}]</strong> {err.file_path || err.source_id}: {err.error}
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+                </div>
+              )}
+            </div>
           )}
         </div>
       </main>

@@ -1,0 +1,526 @@
+{
+  "snapshot_timestamp": 1795416851.3096898,
+  "total_documents": 52,
+  "documents": [
+    {
+      "id": "a429e1ed-b4f8-4f03-880c-fa011cb0920d",
+      "title": "The war for the Union",
+      "source": "internet_archive",
+      "source_id": "warforunion00beec",
+      "record_type": "book",
+      "access_level": "PUBLIC",
+      "verification_status": "VERIFIED",
+      "version": 1
+    },
+    {
+      "id": "0069dacc-c92d-463e-9410-f64179b4e1ee",
+      "title": "The Life and Public Services of Abraham Lincoln",
+      "source": "internet_archive",
+      "source_id": "thelifeandpublic22681gut",
+      "record_type": "book",
+      "access_level": "PUBLIC",
+      "verification_status": "VERIFIED",
+      "version": 1
+    },
+    {
+      "id": "fb0ae7b7-8026-40f7-8a74-c26aef9298d5",
+      "title": "1949 Constitution of India Preamble & Constituent Assembly Proclamation",
+      "source": "researcher_deposit",
+      "source_id": "dep_87085962",
+      "record_type": "manuscript",
+      "access_level": "PUBLIC",
+      "verification_status": "VERIFIED",
+      "version": 1
+    },
+    {
+      "id": "f427cac1-b153-42c0-9e6e-2c0f07a55fc1",
+      "title": "(Composite Map) A map of Bengal, Bahar, Oude & Allahabad with part of Agra and Delhi : exhibiting the course of the Ganges from Hurdwar to the sea. By James Rennell, F.R.S., Ganges River Valley (India and Bangladesh). London. Published by Jas. Wyld. 1838. (to accompany) A new general atlas of modern geography : consisting of a complete collection of maps of the four quarters of the globe ...",
+      "source": "internet_archive",
+      "source_id": "dr_composite-map-a-map-of-bengal-bahar-oude--allahabad-with-part-of-agra-13170043",
+      "record_type": "map",
+      "access_level": "PUBLIC",
+      "verification_status": "VERIFIED",
+      "version": 1
+    },
+    {
+      "id": "2d39c33f-ab36-4611-be89-178af57f7942",
+      "title": "1947 Indian Independence Day Archival Newsreel & Flag Hoisting Ceremony",
+      "source": "researcher_deposit",
+      "source_id": "dep_ff1351ac",
+      "record_type": "video",
+      "access_level": "PUBLIC",
+      "verification_status": "VERIFIED",
+      "version": 1
+    },
+    {
+      "id": "7e5eb0d1-1947-4bfd-b0cf-b68a0b9887e6",
+      "title": "1947 All India Radio Historic Midnight Broadcast Announcement",
+      "source": "researcher_deposit",
+      "source_id": "dep_8bee4cd3",
+      "record_type": "audio",
+      "access_level": "PUBLIC",
+      "verification_status": "VERIFIED",
+      "version": 1
+    },
+    {
+      "id": "d9dd339a-0bdf-469d-9a7e-305f09b92731",
+      "title": "Thailand PM calling on PM Sh. Rajiv Gandhi",
+      "source": "internet_archive",
+      "source_id": "Rajiv.Gandhi.A-04.23",
+      "record_type": "video",
+      "access_level": "PUBLIC",
+      "verification_status": "VERIFIED",
+      "version": 1
+    },
+    {
+      "id": "7d590f29-afe1-456c-8ca0-379f132ca09a",
+      "title": "Mohiniyattam",
+      "source": "internet_archive",
+      "source_id": "pli.ccrt.Mohiniyattam",
+      "record_type": "video",
+      "access_level": "PUBLIC",
+      "verification_status": "VERIFIED",
+      "version": 1
+    },
+    {
+      "id": "cc3e1f9e-8c5a-4ee6-a6cc-cebeaea2f9dd",
+      "title": "PM Sh. Rajiv Gandhi attends Dr. Ambedkar Birth celebration",
+      "source": "internet_archive",
+      "source_id": "Rajiv.Gandhi.A-04.39",
+      "record_type": "video",
+      "access_level": "PUBLIC",
+      "verification_status": "VERIFIED",
+      "version": 1
+    },
+    {
+      "id": "3a1a6ab4-5611-4bbc-81ce-345c2489e19d",
+      "title": "4 May 1945 Liberation of Denmark Speech",
+      "source": "internet_archive",
+      "source_id": "1945speech",
+      "record_type": "audio",
+      "access_level": "PUBLIC",
+      "verification_status": "VERIFIED",
+      "version": 1
+    },
+    {
+      "id": "a78cc944-ce23-41a4-ad8d-3f3f4f182345",
+      "title": "Post Prayer Speech 1948-01-11",
+      "source": "internet_archive",
+      "source_id": "Swaraj-Gandhi-1948-01-11",
+      "record_type": "audio",
+      "access_level": "PUBLIC",
+      "verification_status": "VERIFIED",
+      "version": 1
+    },
+    {
+      "id": "02ce121e-d936-4b3d-9928-8357ea5800f8",
+      "title": "Mahatma Gandhi's speech at the closing session of the Inter-Asian Relations Conference held on April 2, 1947 at New Delhi",
+      "source": "internet_archive",
+      "source_id": "aumgen1947040201",
+      "record_type": "audio",
+      "access_level": "PUBLIC",
+      "verification_status": "VERIFIED",
+      "version": 1
+    },
+    {
+      "id": "a92a0fa1-a1a3-428d-b1e9-664e538a8459",
+      "title": "Post Prayer Speech 1947-06-01",
+      "source": "internet_archive",
+      "source_id": "Swaraj-Gandhi-1947-06-01",
+      "record_type": "audio",
+      "access_level": "PUBLIC",
+      "verification_status": "VERIFIED",
+      "version": 1
+    },
+    {
+      "id": "8d26018d-3922-4ca6-92c6-8e1a48ef632f",
+      "title": "[Fragment] [manuscript]",
+      "source": "internet_archive",
+      "source_id": "fragmentmanuscri00garr",
+      "record_type": "manuscript",
+      "access_level": "PUBLIC",
+      "verification_status": "VERIFIED",
+      "version": 1
+    },
+    {
+      "id": "7d7832cc-6e91-4ad3-a7f8-f456cbbf0196",
+      "title": "(Text Page to) Connecticut. (to accompany) The Library Atlas Of Modern Geography ... New York, D. Appleton And Company 1892. (on upper margin) Map No. 58,",
+      "source": "internet_archive",
+      "source_id": "dr_text-page-to-connecticut-to-accompany-the-library-atlas-of-modern-geog-0026152",
+      "record_type": "map",
+      "access_level": "PUBLIC",
+      "verification_status": "VERIFIED",
+      "version": 1
+    },
+    {
+      "id": "1aaeebdd-e20f-41ce-b625-6a4bf306d959",
+      "title": "(Text Page to) Nevada. (with) Alaska. (to accompany) The Library Atlas Of Modern Geography ... New York, D. Appleton And Company 1892. (on upper margin) Map No. 55.",
+      "source": "internet_archive",
+      "source_id": "dr_text-page-to-nevada-with-alaska-to-accompany-the-library-atlas-of-m-0026147",
+      "record_type": "map",
+      "access_level": "PUBLIC",
+      "verification_status": "VERIFIED",
+      "version": 1
+    },
+    {
+      "id": "c457ba41-70c1-4de7-a365-418ab25fa7b9",
+      "title": "An Accurate Map of North and South Carolina With Their Indian Frontiers, Shewing in a distinct manner all the Mountains Rivers Swamps Marshes Bays Creeks, Harbours Sandbanks and Soundings on the Coast with The Roads and Indian Paths; as well as The Boundary of Provincial lines, The Several Townships and other divisions of the Land in Both the Provinces; the whole from Actual Surveys By Henry Mouzon and Others",
+      "source": "internet_archive",
+      "source_id": "arkivkopia.se-ublu-17936",
+      "record_type": "map",
+      "access_level": "PUBLIC",
+      "verification_status": "VERIFIED",
+      "version": 1
+    },
+    {
+      "id": "18cdcda7-d924-4ddf-bea7-57d09fbe96dd",
+      "title": "There Was A Road From Fountain County Indiana To Fairbury Pontiac Area Per 1847 Map From U O I Library",
+      "source": "internet_archive",
+      "source_id": "there-was-a-road-from-fountain-county-indiana-to-fairbury-pontiac-area-per-1847-",
+      "record_type": "map",
+      "access_level": "PUBLIC",
+      "verification_status": "VERIFIED",
+      "version": 1
+    },
+    {
+      "id": "196cbe77-1d1e-4744-86a3-959e95276baf",
+      "title": "Entrance, Rosehill Cemetery, Chicago, May 30, 1902",
+      "source": "internet_archive",
+      "source_id": "midwest_ms_michaelis_box_07_no_074",
+      "record_type": "photograph",
+      "access_level": "PUBLIC",
+      "verification_status": "VERIFIED",
+      "version": 1
+    },
+    {
+      "id": "6037d691-b3b9-4cb7-8403-1adf5763c64c",
+      "title": "Scenes of California Slide #14",
+      "source": "internet_archive",
+      "source_id": "capsca_000235",
+      "record_type": "photograph",
+      "access_level": "PUBLIC",
+      "verification_status": "VERIFIED",
+      "version": 1
+    },
+    {
+      "id": "87086a11-48ce-4310-9a22-2df053520fc6",
+      "title": "[Fragment of letter to] Miss Deborah Weston [manuscript]",
+      "source": "internet_archive",
+      "source_id": "fragmentofletter00west",
+      "record_type": "manuscript",
+      "access_level": "PUBLIC",
+      "verification_status": "VERIFIED",
+      "version": 1
+    },
+    {
+      "id": "369a799d-404c-4f6c-a89f-c7d0bd405c02",
+      "title": "Harold Taylor Collection Slide 273",
+      "source": "internet_archive",
+      "source_id": "cacdoha_000127",
+      "record_type": "photograph",
+      "access_level": "PUBLIC",
+      "verification_status": "VERIFIED",
+      "version": 1
+    },
+    {
+      "id": "56ef03e7-536b-4b5f-b95e-e624d48862cb",
+      "title": "Harold Taylor Collection Slide 377",
+      "source": "internet_archive",
+      "source_id": "cacdoha_000168",
+      "record_type": "photograph",
+      "access_level": "PUBLIC",
+      "verification_status": "VERIFIED",
+      "version": 1
+    },
+    {
+      "id": "ba288cf2-fd2a-4e7e-82d1-9d78695bb546",
+      "title": "[Letter to] Dear Garrison [manuscript]",
+      "source": "internet_archive",
+      "source_id": "lettertodeargarr00john_86",
+      "record_type": "manuscript",
+      "access_level": "PUBLIC",
+      "verification_status": "VERIFIED",
+      "version": 1
+    },
+    {
+      "id": "c4177ba0-3385-4a51-806a-daa887274448",
+      "title": "Dr. Stiles Diary, Aug. 10, 1787",
+      "source": "internet_archive",
+      "source_id": "yhm-spe-rob-p07n",
+      "record_type": "manuscript",
+      "access_level": "PUBLIC",
+      "verification_status": "VERIFIED",
+      "version": 1
+    },
+    {
+      "id": "ade75ddd-652e-4ec0-9dc5-124528b91568",
+      "title": "Lachesis Lapponica; or, a Tour in Lapland, now first published from the Original Manuscript Journal of the celebrated Linnaeus, in Two Volumes, Vol. I",
+      "source": "internet_archive",
+      "source_id": "india.history.resource.18157",
+      "record_type": "manuscript",
+      "access_level": "PUBLIC",
+      "verification_status": "VERIFIED",
+      "version": 1
+    },
+    {
+      "id": "6f484449-c89e-4e23-a600-0b673a6c3051",
+      "title": "\u0938\u092e\u092f\u092a\u094d\u0930\u093e\u092d\u0943\u0924 of \u0915\u0941\u0928\u094d\u0926\u0915\u0941\u0928\u094d\u0926\u093e\u091a\u093e\u0930\u094d\u092f with \u0906\u0924\u094d\u092e\u0916\u094d\u092f\u093e\u0924\u093f\u0915\u0932\u0936",
+      "source": "internet_archive",
+      "source_id": "india.history.resource.15922",
+      "record_type": "manuscript",
+      "access_level": "PUBLIC",
+      "verification_status": "VERIFIED",
+      "version": 1
+    },
+    {
+      "id": "119e6d07-dbae-4d7a-b4c4-e111c920d29b",
+      "title": "\u092a\u093e\u0930\u094d\u0936\u094d\u0930\u094d\u0935\u0938\u094d\u0924\u094b\u0924\u094d\u0930\u093e\u0926\u093f\u0938\u0902\u0917\u094d\u0930\u0939.",
+      "source": "internet_archive",
+      "source_id": "india.history.resource.16048",
+      "record_type": "manuscript",
+      "access_level": "PUBLIC",
+      "verification_status": "VERIFIED",
+      "version": 1
+    },
+    {
+      "id": "65a55b9e-588c-4d38-8bf8-5b93f6caf3a3",
+      "title": "\u092a\u093e\u0930\u093e\u0936\u0930\u0940\u0936\u093f\u0915\u094d\u0937\u093e",
+      "source": "internet_archive",
+      "source_id": "india.history.resource.15414",
+      "record_type": "manuscript",
+      "access_level": "PUBLIC",
+      "verification_status": "VERIFIED",
+      "version": 1
+    },
+    {
+      "id": "a3c8a6fc-7411-4692-8b60-ecf3c3a4186f",
+      "title": "\u0906\u0932\u093e\u092a\u092a\u0926\u094d\u0927\u0924\u093f of \u0926\u0947\u0935\u0938\u0947\u0928.",
+      "source": "internet_archive",
+      "source_id": "india.history.resource.15791",
+      "record_type": "manuscript",
+      "access_level": "PUBLIC",
+      "verification_status": "VERIFIED",
+      "version": 1
+    },
+    {
+      "id": "8c8bdcc4-d3c4-432a-94cb-4dd6f5f7b0a0",
+      "title": "\u092f\u094b\u0917\u0938\u0942\u0924\u094d\u0930 of \u092a\u0924\u091e\u094d\u091c\u0932\u093f with \u0930\u093e\u091c\u092e\u093e\u0930\u094d\u0924\u0923\u094d\u0921",
+      "source": "internet_archive",
+      "source_id": "india.history.resource.15310",
+      "record_type": "manuscript",
+      "access_level": "PUBLIC",
+      "verification_status": "VERIFIED",
+      "version": 1
+    },
+    {
+      "id": "693650b1-aba7-4f4b-9f9f-88e63ed70379",
+      "title": "[Fragment] [manuscript]",
+      "source": "internet_archive",
+      "source_id": "fragmentmanuscri00chap2",
+      "record_type": "manuscript",
+      "access_level": "PUBLIC",
+      "verification_status": "VERIFIED",
+      "version": 1
+    },
+    {
+      "id": "4007c985-c914-436c-8e97-00cf660341fa",
+      "title": "The Federalist News Letter  1957-04: Vol 3 Iss 9",
+      "source": "internet_archive",
+      "source_id": "sim_world-citizen-federalist-letter_1957-04_3_9",
+      "record_type": "book",
+      "access_level": "PUBLIC",
+      "verification_status": "VERIFIED",
+      "version": 1
+    },
+    {
+      "id": "6828ee1f-544e-40a1-b046-a3d4d60ed13d",
+      "title": "Federalist Society 2016 990",
+      "source": "internet_archive",
+      "source_id": "5747116-Federalist-Society-2016-990",
+      "record_type": "book",
+      "access_level": "PUBLIC",
+      "verification_status": "VERIFIED",
+      "version": 1
+    },
+    {
+      "id": "1152e91e-b555-4a35-967e-6e3118e83e1d",
+      "title": "The works of Alexander Hamilton; comprising his correspondence, and his political and official writings, exclusive of the Federalist, civil and military",
+      "source": "internet_archive",
+      "source_id": "worksalexanderh34hamigoog",
+      "record_type": "book",
+      "access_level": "PUBLIC",
+      "verification_status": "VERIFIED",
+      "version": 1
+    },
+    {
+      "id": "a1e05ccc-7333-4d45-8505-e85afd62a87d",
+      "title": "The works of Alexander Hamilton; comprising his correspondence, and his political and official writings, exclusive of the Federalist, civil and military. Published from the original manuscripts deposited in the Department of State, by order of the Joint Library Committee of Congress",
+      "source": "internet_archive",
+      "source_id": "worksofalexander07hami",
+      "record_type": "manuscript",
+      "access_level": "PUBLIC",
+      "verification_status": "VERIFIED",
+      "version": 1
+    },
+    {
+      "id": "2726bb72-cdd8-4069-a27d-4c25cf2c8901",
+      "title": "Founding Father The Lost Federalist Essays of Colonel Erasmus Milton",
+      "source": "internet_archive",
+      "source_id": "foundingfatherlo0000siel",
+      "record_type": "book",
+      "access_level": "PUBLIC",
+      "verification_status": "VERIFIED",
+      "version": 1
+    },
+    {
+      "id": "06a82d1c-8fc1-480e-b8e1-36c6c5a2b068",
+      "title": "American ancestry : giving the name and descent, in the male line, of Americans whose ancestors settled in the United States previous to the Declaration of Independence, A.D. 1776",
+      "source": "internet_archive",
+      "source_id": "lccn_67-30977_r3p3",
+      "record_type": "book",
+      "access_level": "PUBLIC",
+      "verification_status": "VERIFIED",
+      "version": 1
+    },
+    {
+      "id": "2f6df3dc-879d-4eb1-9f15-eda780fb7838",
+      "title": "Foundations of freedom: The Declaration of independence and the Constitution",
+      "source": "internet_archive",
+      "source_id": "foundationsoffre0000jack",
+      "record_type": "book",
+      "access_level": "PUBLIC",
+      "verification_status": "VERIFIED",
+      "version": 1
+    },
+    {
+      "id": "442ce803-5359-4f0d-86b5-6f46804aa791",
+      "title": "The Declaration of Independence and the Constitution of the Provisional Government of the state of Kentucky : Together with the messages of the governor.",
+      "source": "internet_archive",
+      "source_id": "esrp1262999382",
+      "record_type": "book",
+      "access_level": "PUBLIC",
+      "verification_status": "VERIFIED",
+      "version": 1
+    },
+    {
+      "id": "b71d2c91-996a-4e21-b931-82f125cb2684",
+      "title": "Valley of the vines : complete novel",
+      "source": "internet_archive",
+      "source_id": "valleyofvinescom00pack",
+      "record_type": "book",
+      "access_level": "PUBLIC",
+      "verification_status": "VERIFIED",
+      "version": 1
+    },
+    {
+      "id": "f9627563-dd18-45c8-af34-d83f0c24ec2e",
+      "title": "Thirty-ninth annual Lincoln dinner",
+      "source": "internet_archive",
+      "source_id": "thirtyninthannua00linc",
+      "record_type": "book",
+      "access_level": "PUBLIC",
+      "verification_status": "VERIFIED",
+      "version": 1
+    },
+    {
+      "id": "20129bcd-0ac4-4870-a850-6a378d793cdf",
+      "title": "Think anew, act anew : Abraham Lincoln on slavery, freedom, and union",
+      "source": "internet_archive",
+      "source_id": "thinkanewactanew0000linc",
+      "record_type": "book",
+      "access_level": "PUBLIC",
+      "verification_status": "VERIFIED",
+      "version": 1
+    },
+    {
+      "id": "a2744b0b-fd4d-4364-8a5b-28c5ae31600b",
+      "title": "The Declaration of Independence, Antigome, Apology; Crito, Civil Disobedience; Walden",
+      "source": "internet_archive",
+      "source_id": "declarationofind0001soph",
+      "record_type": "book",
+      "access_level": "PUBLIC",
+      "verification_status": "VERIFIED",
+      "version": 1
+    },
+    {
+      "id": "cec8c40f-f1bb-4fcc-847c-7c9550225f48",
+      "title": "Post Prayer Speech 1947-10-17",
+      "source": "internet_archive",
+      "source_id": "Swaraj-Gandhi-1947-10-17",
+      "record_type": "audio",
+      "access_level": "PUBLIC",
+      "verification_status": "VERIFIED",
+      "version": 1
+    },
+    {
+      "id": "b5179530-388a-49d5-ad91-25f2f8349e25",
+      "title": "Speech On Indian Independence Day in Berlin",
+      "source": "internet_archive",
+      "source_id": "HindSwaraj-Speech-02-6",
+      "record_type": "audio",
+      "access_level": "PUBLIC",
+      "verification_status": "VERIFIED",
+      "version": 1
+    },
+    {
+      "id": "210e591b-30bc-4b7e-89b9-716f4bc676c5",
+      "title": "(Text Page to) North Carolina. (to accompany) The Library Atlas Of Modern Geography ... New York, D. Appleton And Company 1892. (on upper margin) Map No. 89.",
+      "source": "internet_archive",
+      "source_id": "dr_text-page-to-north-carolina-to-accompany-the-library-atlas-of-modern-g-0026230",
+      "record_type": "map",
+      "access_level": "PUBLIC",
+      "verification_status": "VERIFIED",
+      "version": 1
+    },
+    {
+      "id": "0d5bd6da-e54b-47f5-8539-f6e514f66256",
+      "title": "(Text Page to) Iowa. (to accompany) The Library Atlas Of Modern Geography ... New York, D. Appleton And Company 1892. (on upper margin) Map No. 64.",
+      "source": "internet_archive",
+      "source_id": "dr_text-page-to-iowa-to-accompany-the-library-atlas-of-modern-geography--0026169",
+      "record_type": "map",
+      "access_level": "PUBLIC",
+      "verification_status": "VERIFIED",
+      "version": 1
+    },
+    {
+      "id": "dccad1cd-1418-4d18-bbdd-5c61ad4a71da",
+      "title": "Harold Taylor Collection Slide 237",
+      "source": "internet_archive",
+      "source_id": "cacdoha_000407",
+      "record_type": "photograph",
+      "access_level": "PUBLIC",
+      "verification_status": "VERIFIED",
+      "version": 1
+    },
+    {
+      "id": "39ad653b-a349-4307-8801-126b767e01e7",
+      "title": "Harold Taylor Collection Slide 254",
+      "source": "internet_archive",
+      "source_id": "cacdoha_000116",
+      "record_type": "photograph",
+      "access_level": "PUBLIC",
+      "verification_status": "VERIFIED",
+      "version": 1
+    },
+    {
+      "id": "0e102b55-faeb-4f77-9077-bbcfbe992bef",
+      "title": "[Invitation to meet William Lloyd Garrison] [manuscript]",
+      "source": "internet_archive",
+      "source_id": "invitationtomeet00gibb",
+      "record_type": "manuscript",
+      "access_level": "PUBLIC",
+      "verification_status": "VERIFIED",
+      "version": 1
+    },
+    {
+      "id": "f979fb32-7a77-4e66-932b-23398b898903",
+      "title": "A tract for the times, on the question, Is it right to withhold fellowship from churches or from individuals that tolerate or practise slavery?",
+      "source": "internet_archive",
+      "source_id": "tractfortimesonq1859chee",
+      "record_type": "book",
+      "access_level": "PUBLIC",
+      "verification_status": "VERIFIED",
+      "version": 1
+    }
+  ]
+}

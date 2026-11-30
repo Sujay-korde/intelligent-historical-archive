@@ -106,3 +106,63 @@ def get_document_repository(
 ) -> DocumentRepository:
     return DocumentRepository(session=session)
 
+
+from typing import Optional
+from fastapi import HTTPException, Security, status
+from fastapi.security import HTTPAuthorizationCredentials
+from backend.app.core.security import (
+    AuthContext,
+    UserRole,
+    api_key_header_scheme,
+    bearer_scheme,
+    resolve_auth_context,
+)
+
+
+async def get_current_auth(
+    x_api_key: Optional[str] = Security(api_key_header_scheme),
+    bearer: Optional[HTTPAuthorizationCredentials] = Security(bearer_scheme),
+    session: AsyncSession = Depends(get_db),
+) -> AuthContext:
+    """Dependency that resolves authentication context without failing on anonymous callers."""
+    return await resolve_auth_context(x_api_key=x_api_key, bearer_creds=bearer, session=session)
+
+
+def require_auth(
+    auth: AuthContext = Depends(get_current_auth),
+) -> AuthContext:
+    """Dependency that mandates authenticated callers."""
+    if not auth.is_authenticated:
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail="Authentication required to access this archival resource.",
+            headers={"WWW-Authenticate": "Bearer"},
+        )
+    return auth
+
+
+def require_roles(*allowed_roles: UserRole):
+    """Dependency factory checking that caller has one of the allowed roles."""
+    def role_checker(auth: AuthContext = Depends(require_auth)) -> AuthContext:
+        if auth.is_superadmin():
+            return auth
+        if auth.role not in allowed_roles:
+            raise HTTPException(
+                status_code=status.HTTP_403_FORBIDDEN,
+                detail=f"Operation requires one of: {[r.value for r in allowed_roles]}.",
+            )
+        return auth
+    return role_checker
+
+
+def require_superadmin(
+    auth: AuthContext = Depends(require_auth),
+) -> AuthContext:
+    if not auth.is_superadmin():
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="Superadmin privileges required.",
+        )
+    return auth
+
+
