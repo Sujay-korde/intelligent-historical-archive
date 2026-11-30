@@ -164,7 +164,7 @@ export interface ArchiveStats {
   status: string;
 }
 
-const API_BASE = "";
+const API_BASE = process.env.NEXT_PUBLIC_API_URL || "";
 
 export async function executeSearch(req: SearchRequest): Promise<SearchResponse> {
   const resp = await fetch(`${API_BASE}/api/v1/search`, {
