@@ -156,14 +156,94 @@ async def visualize(search_term: str = None, list_all: bool = False):
             print(f"  [{formatted_vec}, ... ]")
         else:
             print("No vector embeddings found.")
+        print()
+
+        # 6. Analytical Framework Assessments (PASSIONIT, PRUTL, KALKI, AIDHARMA)
+        runs_query = await s.execute(text(f"""
+            SELECT r.id, f.framework_code, f.name as framework_name, rb.version as rubric_version,
+                   r.run_status, r.aggregate_score, r.evaluation_summary, r.execution_blocked_reason
+            FROM assessment_runs r
+            JOIN assessment_frameworks f ON r.framework_id = f.id
+            LEFT JOIN assessment_rubrics rb ON r.rubric_id = rb.id
+            WHERE r.document_id = '{doc_id}'
+            ORDER BY r.created_at DESC;
+        """))
+        runs = runs_query.fetchall()
+        print("=======================================================")
+        print("6. ANALYTICAL FRAMEWORK ASSESSMENTS  [Table: assessment_runs]")
+        print("=======================================================")
+        if runs:
+            for r in runs:
+                score_str = f"{r.aggregate_score:.2f} / 100" if r.aggregate_score is not None else "NULL (Gated / Blocked)"
+                print(f"• [{r.framework_code}] {r.framework_name} (Rubric: {r.rubric_version or 'N/A'})")
+                print(f"  Status: {r.run_status} | Aggregate Score: {score_str}")
+                print(f"  Summary: {r.evaluation_summary}")
+                if r.execution_blocked_reason:
+                    print(f"  ⚠️ Gated Reason: {r.execution_blocked_reason}")
+
+                # Dimension results
+                dims = (await s.execute(text(f"""
+                    SELECT dimension_name, dimension_score, confidence, notes
+                    FROM assessment_dimension_results
+                    WHERE assessment_run_id = '{r.id}'
+                    ORDER BY dimension_name ASC;
+                """))).fetchall()
+                if dims:
+                    print("  Dimensions Evaluated:")
+                    for d in dims:
+                        d_score = f"{d.dimension_score:.1f}" if d.dimension_score is not None else "N/A"
+                        d_conf = f"{float(d.confidence):.2f}" if d.confidence is not None else "N/A"
+                        notes_str = f" ({d.notes})" if d.notes else ""
+                        print(f"    - {d.dimension_name.upper():<12}: Score={d_score:<5} | Confidence={d_conf}{notes_str}")
+
+                # Human reviews
+                reviews = (await s.execute(text(f"""
+                    SELECT reviewer_id, review_action, comments, reviewed_at
+                    FROM assessment_reviews
+                    WHERE assessment_run_id = '{r.id}'
+                    ORDER BY reviewed_at DESC;
+                """))).fetchall()
+                if reviews:
+                    print("  Human Audit Reviews:")
+                    for rev in reviews:
+                        print(f"    - [{rev.review_action}] by {rev.reviewer_id}: \"{rev.comments}\"")
+                print()
+        else:
+            print("No analytical framework assessments recorded for this document.")
         print("=======================================================\n")
+
+async def list_all_assessments():
+    async with async_session_factory() as s:
+        res = await s.execute(text("""
+            SELECT r.id, d.title, d.source_id, f.framework_code, r.run_status,
+                   r.aggregate_score, r.evaluation_summary
+            FROM assessment_runs r
+            JOIN documents d ON r.document_id = d.id
+            JOIN assessment_frameworks f ON r.framework_id = f.id
+            ORDER BY r.created_at DESC;
+        """))
+        runs = res.fetchall()
+        print("\n==========================================================================================")
+        print("                     RECORDED ANALYTICAL FRAMEWORK ASSESSMENTS                            ")
+        print("==========================================================================================")
+        for i, r in enumerate(runs, 1):
+            score_str = f"{r.aggregate_score:.1f}" if r.aggregate_score is not None else "BLOCKED/NULL"
+            print(f"{i}. [{r.framework_code}] Status: {r.run_status:<9} | Score: {score_str:<12} | Document: {r.title[:45]}")
+            print(f"   Summary: {r.evaluation_summary[:100]}...")
+            print(f"   Run UUID: {r.id}")
+            print("-" * 90)
+        print()
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Live Database Visualizer for Demo")
     parser.add_argument("--search", "-s", type=str, help="Search document by title or UUID substring")
     parser.add_argument("--id", type=str, help="Document UUID")
     parser.add_argument("--list", "-l", action="store_true", help="List available documents in the archive")
+    parser.add_argument("--assessments", "-a", action="store_true", help="List all recorded framework assessments")
     args = parser.parse_args()
 
-    target = args.id or args.search
-    asyncio.run(visualize(search_term=target, list_all=args.list))
+    if args.assessments:
+        asyncio.run(list_all_assessments())
+    else:
+        target = args.id or args.search
+        asyncio.run(visualize(search_term=target, list_all=args.list))

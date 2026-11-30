@@ -3,7 +3,7 @@
 import React, { useEffect, useState } from 'react';
 import Link from 'next/navigation';
 import { usePathname } from 'next/navigation';
-import { Search, Database, Layers, Sparkles, BookOpen, Compass, Info, UploadCloud } from 'lucide-react';
+import { Search, Database, Layers, Sparkles, BookOpen, Compass, Info, UploadCloud, Building2, Activity, Edit3, ShieldCheck } from 'lucide-react';
 import { getHealthStatus } from '../lib/api';
 
 export default function GlobalNav() {
@@ -18,9 +18,12 @@ export default function GlobalNav() {
 
   const navLinks = [
     { href: '/explore', label: 'Explore', icon: Compass },
+    { href: '/assessments', label: 'Frameworks', icon: ShieldCheck },
     { href: '/connections', label: 'Connections', icon: Layers },
     { href: '/collections', label: 'Collections', icon: BookOpen },
     { href: '/deposit', label: 'Deposit', icon: UploadCloud },
+    { href: '/curate', label: 'Curate', icon: Edit3 },
+    { href: '/institutions', label: 'Institutions', icon: Building2 },
     { href: '/about', label: 'About', icon: Info },
   ];
 

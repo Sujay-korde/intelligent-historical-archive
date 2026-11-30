@@ -6,6 +6,7 @@ import { ArrowLeft, BookOpen, Layers, Sparkles, ExternalLink, Calendar, User, Ta
 import ArchivalViewer from '../../../components/ArchivalViewer';
 import MetadataProvenance from '../../../components/MetadataProvenance';
 import RecommendationCard from '../../../components/RecommendationCard';
+import FrameworkAssessmentView from '../../../components/FrameworkAssessmentView';
 import {
   DocumentDetailResponse,
   getDocumentDetail,
@@ -229,6 +230,9 @@ export default function DocumentDetailPage() {
           <MetadataProvenance doc={doc} />
         </div>
       </div>
+
+      {/* Analytical Frameworks Multi-Tier Assessment View (PRUTL, PASSIONIT, KALKI, AIDHARMA) */}
+      <FrameworkAssessmentView documentId={documentId} />
 
       {/* "Continue Exploring" Related Archival Documents Carousel */}
       {recommendations.length > 0 && (
