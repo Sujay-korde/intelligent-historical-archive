@@ -4,6 +4,7 @@ from typing import Optional
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from ai.interfaces.embedding import EmbeddingProvider
+from backend.app.core.security import AuthContext
 from backend.app.models.search_history import SearchHistory
 from backend.app.repositories.search_repo import SearchRepository
 from backend.app.schemas.search import SearchRequest, SearchResponse
@@ -39,7 +40,11 @@ class SearchService:
         self.embedding_provider = embedding_provider
         self.search_repo = SearchRepository(session=session, ranker=ranker)
 
-    async def search(self, request: SearchRequest) -> SearchResponse:
+    async def search(
+        self,
+        request: SearchRequest,
+        auth: Optional[AuthContext] = None,
+    ) -> SearchResponse:
         """
         Executes unified search request.
         """
@@ -72,6 +77,7 @@ class SearchService:
             request=request,
             query_vector=query_vector,
             normalized_query=normalized_query,
+            auth=auth,
         )
 
         # 4. Search Analytics Recording

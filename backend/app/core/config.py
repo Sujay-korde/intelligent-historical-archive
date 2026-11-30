@@ -44,6 +44,14 @@ class Settings(BaseSettings):
     MAX_CHUNK_TOKENS: int = 500
     CHUNK_OVERLAP_TOKENS: int = 50
 
+    # Elasticsearch Search Integration
+    ELASTICSEARCH_ENABLED: bool = True
+    ELASTICSEARCH_URL: str = "http://localhost:9200"
+    ELASTICSEARCH_INDEX_DOCUMENTS: str = "ika_documents"
+    ELASTICSEARCH_INDEX_CHUNKS: str = "ika_chunks"
+    ELASTICSEARCH_TIMEOUT_SECONDS: float = 5.0
+    ELASTICSEARCH_MAX_RETRIES: int = 3
+
     # Jobs & Workers
     WORKER_CONCURRENCY: int = 2
     JOB_LEASE_SECONDS: int = 300

@@ -121,9 +121,11 @@ class EnrichmentService:
             }
 
             # Append audit trail to provenance
+            status = "DEGRADED" if enrich_result.confidence == 0.0 else "COMPLETED"
             provenance_list = list(doc_meta.provenance or [])
             provenance_list.append({
                 "step": "ai_enrichment",
+                "status": status,
                 "provider": enrich_result.provider,
                 "model": enrich_result.model,
                 "model_version": enrich_result.model_version,

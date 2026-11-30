@@ -2,7 +2,8 @@ import logging
 from typing import Optional
 from fastapi import APIRouter, Depends, HTTPException, Query, status
 
-from backend.app.api.deps import get_search_service
+from backend.app.api.deps import get_current_auth, get_search_service
+from backend.app.core.security import AuthContext
 from backend.app.schemas.search import SearchRequest, SearchResponse
 from backend.app.services.search_service import SearchService
 
@@ -26,9 +27,10 @@ router = APIRouter()
 async def search_documents_post(
     request: SearchRequest,
     search_service: SearchService = Depends(get_search_service),
+    auth: AuthContext = Depends(get_current_auth),
 ) -> SearchResponse:
     try:
-        return await search_service.search(request)
+        return await search_service.search(request, auth=auth)
     except Exception as e:
         logger.exception(f"Search request failed: {e}")
         raise HTTPException(
@@ -60,6 +62,7 @@ async def search_documents_get(
     semantic_weight: float = Query(0.7, ge=0.0, le=1.0, description="Semantic vector weight"),
     keyword_weight: float = Query(0.3, ge=0.0, le=1.0, description="Keyword text weight"),
     search_service: SearchService = Depends(get_search_service),
+    auth: AuthContext = Depends(get_current_auth),
 ) -> SearchResponse:
     request = SearchRequest(
         query=q,
@@ -78,7 +81,7 @@ async def search_documents_get(
         keyword_weight=keyword_weight,
     )
     try:
-        return await search_service.search(request)
+        return await search_service.search(request, auth=auth)
     except Exception as e:
         logger.exception(f"GET search request failed: {e}")
         raise HTTPException(

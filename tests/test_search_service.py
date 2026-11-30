@@ -182,6 +182,7 @@ def mock_archival_database():
         record_type="document",
         source_url="https://archive.org/details/warforunion00beec",
         status="READY",
+        access_level="PUBLIC",
     )
     doc1.doc_metadata = DocumentMetadata(
         id=uuid.uuid4(),
@@ -229,6 +230,7 @@ def mock_archival_database():
         record_type="document",
         source_url="https://archive.org/details/thelifeandpublic22681gut",
         status="READY",
+        access_level="PUBLIC",
     )
     doc2.doc_metadata = DocumentMetadata(
         id=uuid.uuid4(),
@@ -272,6 +274,7 @@ def mock_archival_database():
         record_type="manuscript",
         source_url="https://archive.org/details/lettertodeargarr00john_86",
         status="READY",
+        access_level="PUBLIC",
     )
     doc3.doc_metadata = DocumentMetadata(
         id=uuid.uuid4(),
@@ -316,6 +319,7 @@ def mock_archival_database():
         record_type="audio",
         source_url="https://archive.org/details/1945speech",
         status="READY",
+        access_level="PUBLIC",
     )
     doc4.doc_metadata = DocumentMetadata(
         id=uuid.uuid4(),
@@ -359,6 +363,7 @@ def mock_archival_database():
         record_type="audio",
         source_url="https://archive.org/details/aumgen1947040201",
         status="READY",
+        access_level="PUBLIC",
     )
     doc5.doc_metadata = DocumentMetadata(
         id=uuid.uuid4(),

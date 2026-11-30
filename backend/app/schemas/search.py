@@ -95,6 +95,10 @@ class SearchResultItem(BaseModel):
 
     # Backwards-compatible convenience properties
     @property
+    def id(self) -> UUID:
+        return self.document.id
+
+    @property
     def document_id(self) -> UUID:
         return self.document.id
 

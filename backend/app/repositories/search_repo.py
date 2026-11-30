@@ -1,12 +1,16 @@
+import logging
 import math
 import re
 import time
 import uuid
+
+logger = logging.getLogger(__name__)
 from typing import Any, Dict, List, Optional, Tuple
 from sqlalchemy import and_, func, or_, select, text
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
 
+from backend.app.core.security import AccessLevel, AuthContext, UserRole, VerificationStatus
 from backend.app.models.chunk import DocumentChunk
 from backend.app.models.chunk_embedding import ChunkEmbedding
 from backend.app.models.document import Document
@@ -22,6 +26,7 @@ from backend.app.schemas.search import (
     SearchResponse,
     SearchResultItem,
 )
+from backend.app.search.elasticsearch.searcher import ElasticsearchSearcher
 from backend.app.search.ranking.base import BaseRanker, CandidateMatch
 from backend.app.search.ranking.rrf_ranker import ReciprocalRankFusionRanker
 
@@ -64,16 +69,42 @@ class SearchRepository:
         suffix = "..." if end < len(content_clean) else ""
         return f"{prefix}{snippet}{suffix}"
 
-    def _build_metadata_filters(self, request: SearchRequest, stmt, has_doc_joined: bool = True):
-        """Applies SQL-level metadata filters."""
+    def _build_metadata_filters(
+        self,
+        request: SearchRequest,
+        stmt,
+        auth: Optional[AuthContext] = None,
+    ):
+        """Applies SQL-level metadata and tenant access filters."""
         if request.source:
             stmt = stmt.where(Document.source == request.source)
         if request.record_type:
             stmt = stmt.where(Document.record_type == request.record_type)
+
+        # Consistent Tenant & Access Level Filter
+        if auth is None or not auth.is_authenticated or auth.role == UserRole.PUBLIC_USER:
+            stmt = stmt.where(
+                Document.access_level == AccessLevel.PUBLIC.value,
+                Document.verification_status != VerificationStatus.RESTRICTED.value,
+                or_(Document.embargo_until.is_(None), Document.embargo_until <= func.now()),
+            )
+        elif auth.is_superadmin():
+            pass
+        else:
+            stmt = stmt.where(
+                or_(
+                    Document.access_level == AccessLevel.PUBLIC.value,
+                    Document.institution_id == auth.institution_id,
+                )
+            )
+
         return stmt
 
     async def _vector_retrieval(
-        self, request: SearchRequest, query_vector: List[float]
+        self,
+        request: SearchRequest,
+        query_vector: List[float],
+        auth: Optional[AuthContext] = None,
     ) -> Dict[uuid.UUID, CandidateMatch]:
         """Retrieves semantic candidates using pgvector cosine distance or in-memory fallback."""
         candidates: Dict[uuid.UUID, CandidateMatch] = {}
@@ -91,7 +122,7 @@ class SearchRepository:
                 .join(Document, Document.id == DocumentChunk.document_id)
                 .where(ChunkEmbedding.is_active == True)
             )
-            stmt = self._build_metadata_filters(request, stmt)
+            stmt = self._build_metadata_filters(request, stmt, auth=auth)
             stmt = stmt.order_by(distance_col.asc()).limit(60)
 
             results = (await self.session.execute(stmt)).all()
@@ -112,12 +143,15 @@ class SearchRepository:
                     rank += 1
         except Exception:
             # Fallback for SQLite / offline test environments without pgvector C extension
-            candidates = await self._in_memory_vector_retrieval(request, query_vector)
+            candidates = await self._in_memory_vector_retrieval(request, query_vector, auth=auth)
 
         return candidates
 
     async def _in_memory_vector_retrieval(
-        self, request: SearchRequest, query_vector: List[float]
+        self,
+        request: SearchRequest,
+        query_vector: List[float],
+        auth: Optional[AuthContext] = None,
     ) -> Dict[uuid.UUID, CandidateMatch]:
         """In-memory cosine similarity fallback."""
         stmt = (
@@ -126,7 +160,7 @@ class SearchRepository:
             .join(Document, Document.id == DocumentChunk.document_id)
             .where(ChunkEmbedding.is_active == True)
         )
-        stmt = self._build_metadata_filters(request, stmt)
+        stmt = self._build_metadata_filters(request, stmt, auth=auth)
         rows = (await self.session.execute(stmt)).all()
 
         def cosine_sim(v1: List[float], v2: List[float]) -> float:
@@ -168,7 +202,30 @@ class SearchRepository:
         return candidates
 
     async def _keyword_retrieval(
-        self, request: SearchRequest, query_str: str
+        self,
+        request: SearchRequest,
+        query_str: str,
+        auth: Optional[AuthContext] = None,
+    ) -> Dict[uuid.UUID, CandidateMatch]:
+        """
+        Retrieves keyword candidates using Elasticsearch BM25.
+        Seamlessly falls back to PostgreSQL lexical matching if Elasticsearch is offline.
+        """
+        try:
+            es_searcher = ElasticsearchSearcher()
+            es_candidates, _, _ = await es_searcher.search(request, auth=auth, limit=60)
+            if es_candidates:
+                return es_candidates
+        except Exception as e:
+            logger.debug(f"Elasticsearch search fallback to PostgreSQL: {e}")
+
+        return await self._postgres_keyword_retrieval(request, query_str, auth=auth)
+
+    async def _postgres_keyword_retrieval(
+        self,
+        request: SearchRequest,
+        query_str: str,
+        auth: Optional[AuthContext] = None,
     ) -> Dict[uuid.UUID, CandidateMatch]:
         """Retrieves keyword candidates using PostgreSQL ILIKE / full-text matches."""
         candidates: Dict[uuid.UUID, CandidateMatch] = {}
@@ -188,7 +245,7 @@ class SearchRepository:
             .join(Document, Document.id == DocumentChunk.document_id)
             .where(or_(*chunk_filters))
         )
-        chunk_stmt = self._build_metadata_filters(request, chunk_stmt)
+        chunk_stmt = self._build_metadata_filters(request, chunk_stmt, auth=auth)
         chunk_stmt = chunk_stmt.limit(100)
 
         chunk_results = (await self.session.execute(chunk_stmt)).all()
@@ -202,7 +259,7 @@ class SearchRepository:
             for tok in tokens
         ]
         doc_stmt = select(Document).where(or_(*doc_filters))
-        doc_stmt = self._build_metadata_filters(request, doc_stmt)
+        doc_stmt = self._build_metadata_filters(request, doc_stmt, auth=auth)
         doc_stmt = doc_stmt.limit(50)
 
         doc_results = (await self.session.execute(doc_stmt)).scalars().all()
@@ -339,10 +396,12 @@ class SearchRepository:
         request: SearchRequest,
         query_vector: Optional[List[float]] = None,
         normalized_query: Optional[str] = None,
+        auth: Optional[AuthContext] = None,
     ) -> SearchResponse:
         """
         Executes unified hybrid search combining semantic vector retrieval,
-        PostgreSQL keyword retrieval, metadata filtering, and modular score fusion.
+        Elasticsearch BM25 (or PostgreSQL fallback), metadata filtering, and modular score fusion.
+        Consistently enforces tenant and rights access controls across all paths.
         """
         start_time = time.perf_counter()
         q_str = normalized_query or request.query.strip()
@@ -350,12 +409,12 @@ class SearchRepository:
         # 1. Semantic Vector Retrieval
         semantic_candidates: Dict[uuid.UUID, CandidateMatch] = {}
         if query_vector and request.search_type in ["hybrid", "semantic"]:
-            semantic_candidates = await self._vector_retrieval(request, query_vector)
+            semantic_candidates = await self._vector_retrieval(request, query_vector, auth=auth)
 
         # 2. Keyword / Full-Text Retrieval
         keyword_candidates: Dict[uuid.UUID, CandidateMatch] = {}
         if request.search_type in ["hybrid", "keyword"]:
-            keyword_candidates = await self._keyword_retrieval(request, q_str)
+            keyword_candidates = await self._keyword_retrieval(request, q_str, auth=auth)
 
         # 3. Modular Score Fusion & Ranking
         ranked_doc_tuples = self.ranker.rank(
@@ -383,6 +442,10 @@ class SearchRepository:
             )
             doc = (await self.session.execute(doc_stmt)).scalar_one_or_none()
             if not doc:
+                continue
+
+            # Strict tenant and access level filter during hydration
+            if auth and not auth.can_access_document(doc):
                 continue
 
             # Validate fine-grained metadata filters
