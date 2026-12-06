@@ -14,6 +14,8 @@ import {
   RotateCcw,
 } from 'lucide-react';
 
+const API_BASE = process.env.NEXT_PUBLIC_API_URL || '';
+
 export default function InstitutionsPage() {
   const [institutions, setInstitutions] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
@@ -29,7 +31,7 @@ export default function InstitutionsPage() {
   const loadInstitutions = async () => {
     setLoading(true);
     try {
-      const resp = await fetch('/api/v1/institutions');
+      const resp = await fetch(`${API_BASE}/api/v1/institutions`);
       if (resp.ok) {
         const data = await resp.json();
         setInstitutions(data);
@@ -54,7 +56,7 @@ export default function InstitutionsPage() {
     e.preventDefault();
     if (!instName.trim()) return;
     try {
-      const resp = await fetch('/api/v1/institutions', {
+      const resp = await fetch(`${API_BASE}/api/v1/institutions`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ name: instName.trim(), domain: instDomain.trim() || undefined }),
@@ -77,7 +79,7 @@ export default function InstitutionsPage() {
     e.preventDefault();
     if (!keyInstId) return;
     try {
-      const resp = await fetch('/api/v1/institutions/api-keys', {
+      const resp = await fetch(`${API_BASE}/api/v1/institutions/api-keys`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({

@@ -89,14 +89,15 @@ export default function ArchivalViewer({
   const handleZoomOut = () => setZoomLevel((z) => Math.max(z - 0.25, 0.5));
   const handleResetZoom = () => setZoomLevel(1.0);
 
+  const API_BASE = process.env.NEXT_PUBLIC_API_URL || '';
   let mediaUrl: string | null = null;
   if (rawKey) {
     if (rawKey.startsWith('http://') || rawKey.startsWith('https://')) {
       mediaUrl = rawKey;
     } else if (rawKey.startsWith('/api/v1/media/')) {
-      mediaUrl = rawKey;
+      mediaUrl = `${API_BASE}${rawKey}`;
     } else {
-      mediaUrl = `/api/v1/media/${rawKey}`;
+      mediaUrl = `${API_BASE}/api/v1/media/${rawKey}`;
     }
   } else if (primaryAsset?.access_url) {
     mediaUrl = primaryAsset.access_url;
