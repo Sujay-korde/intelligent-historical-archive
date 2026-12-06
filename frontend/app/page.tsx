@@ -32,10 +32,10 @@ export default function HomePage() {
       {/* Editorial Masthead & Hero */}
       <section
         style={{
-          padding: '4.5rem 1.5rem 3.5rem',
+          padding: '5rem 1.5rem 4rem',
           textAlign: 'center',
           borderBottom: '1px solid var(--color-paper-border)',
-          backgroundColor: 'var(--color-paper-base)',
+          background: 'radial-gradient(ellipse at 50% 0%, #FFFFFF 0%, var(--color-paper-base) 70%)',
         }}
       >
         <div className="container-editorial">
@@ -43,32 +43,32 @@ export default function HomePage() {
             style={{
               display: 'inline-flex',
               alignItems: 'center',
-              gap: '0.4rem',
+              gap: '0.45rem',
               backgroundColor: 'var(--color-accent-gold-subtle)',
               color: 'var(--color-accent-gold)',
               border: '1px solid var(--color-accent-gold-border)',
-              padding: '0.25rem 0.75rem',
-              borderRadius: 'var(--radius-xs)',
-              fontSize: '0.75rem',
+              padding: '0.3rem 0.85rem',
+              borderRadius: '999px',
+              fontSize: '0.72rem',
               fontWeight: 600,
               textTransform: 'uppercase',
-              letterSpacing: '0.06em',
+              letterSpacing: '0.08em',
               marginBottom: '1.5rem',
             }}
           >
-            <Sparkles size={13} />
+            <Sparkles size={12} />
             <span>Connected Historical Intelligence</span>
           </div>
 
           <h1
             className="font-display"
             style={{
-              fontSize: '3.4rem',
+              fontSize: 'clamp(2.4rem, 4.5vw, 3.6rem)',
               fontWeight: 600,
-              lineHeight: 1.15,
+              lineHeight: 1.12,
               color: 'var(--color-ink-primary)',
-              letterSpacing: '-0.015em',
-              maxWidth: '840px',
+              letterSpacing: '-0.02em',
+              maxWidth: '820px',
               margin: '0 auto 1.25rem',
             }}
           >
@@ -77,18 +77,18 @@ export default function HomePage() {
 
           <p
             style={{
-              fontSize: '1.1rem',
-              lineHeight: 1.65,
+              fontSize: '1.08rem',
+              lineHeight: 1.7,
               color: 'var(--color-ink-secondary)',
-              maxWidth: '660px',
+              maxWidth: '640px',
               margin: '0 auto 2.5rem',
             }}
           >
-            A living research archive connecting 19th-century speeches, abolitionist manuscripts, civil war records, and rare maps through dense semantic understanding and relational knowledge graphs.
+            A living research archive connecting classical manuscripts, cultural performances, historical correspondence, and rare maps through dense semantic retrieval and relational knowledge graphs.
           </p>
 
           {/* Prominent Archival Omnisearch */}
-          <div style={{ maxWidth: '740px', margin: '0 auto' }}>
+          <div style={{ maxWidth: '720px', margin: '0 auto' }}>
             <ArchiveSearchInput onSearch={handleSearch} showWeights={false} />
           </div>
         </div>

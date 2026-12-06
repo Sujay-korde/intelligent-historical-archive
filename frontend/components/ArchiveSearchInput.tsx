@@ -41,11 +41,11 @@ export default function ArchiveSearchInput({
             display: 'flex',
             alignItems: 'center',
             backgroundColor: '#FFFFFF',
-            border: '1.5px solid var(--color-paper-border)',
-            borderRadius: 'var(--radius-sm)',
-            boxShadow: 'var(--shadow-sm)',
-            padding: '0.4rem 0.6rem 0.4rem 1rem',
-            transition: 'border-color 0.2s',
+            border: '1px solid var(--color-paper-border-dark)',
+            borderRadius: 'var(--radius-md)',
+            boxShadow: 'var(--shadow-md)',
+            padding: '0.45rem 0.55rem 0.45rem 1.15rem',
+            transition: 'border-color 0.2s, box-shadow 0.2s',
           }}
         >
           <Search size={20} color="var(--color-ink-muted)" style={{ marginRight: '0.75rem', flexShrink: 0 }} />

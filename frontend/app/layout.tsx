@@ -62,7 +62,7 @@ export default function RootLayout({
                 About & Provenance
               </a>
               <a
-                href="http://localhost:8000/api/v1/docs"
+                href={`${process.env.NEXT_PUBLIC_API_URL || ''}/api/v1/docs`}
                 target="_blank"
                 rel="noreferrer"
                 style={{ color: 'var(--color-ink-muted)', textDecoration: 'none' }}

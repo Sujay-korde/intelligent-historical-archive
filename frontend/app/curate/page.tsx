@@ -1,7 +1,6 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
-import GlobalNav from '../../components/GlobalNav';
 import {
   CheckCircle2,
   XCircle,
@@ -100,8 +99,6 @@ export default function CurationQueuePage() {
 
   return (
     <div style={{ minHeight: '100vh', backgroundColor: 'var(--color-paper-base)' }}>
-      <GlobalNav />
-
       <main className="container-research" style={{ paddingTop: '2.5rem', paddingBottom: '6rem' }}>
         {/* Header */}
         <div style={{ marginBottom: '2.5rem' }}>

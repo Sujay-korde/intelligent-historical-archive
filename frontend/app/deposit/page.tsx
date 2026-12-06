@@ -2,7 +2,6 @@
 
 import React, { useState, useRef } from 'react';
 import { useRouter } from 'next/navigation';
-import GlobalNav from '../../components/GlobalNav';
 import {
   UploadCloud,
   FileCheck,
@@ -305,8 +304,6 @@ export default function DepositPage() {
 
   return (
     <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
-      <GlobalNav />
-
       <main style={{ flex: 1, padding: '2.5rem 0' }}>
         <div className="container-research" style={{ maxWidth: '1040px' }}>
           {/* Header */}

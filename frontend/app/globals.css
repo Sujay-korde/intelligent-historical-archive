@@ -1,65 +1,65 @@
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400&display=swap');
 
 :root {
-  /* Paper / Parchment Canvas Foundation */
-  --color-paper-base: #FBF9F5;
-  --color-paper-surface: #F4EFEA;
-  --color-paper-elevated: #EDE6DD;
-  --color-paper-border: #E2DACF;
-  --color-paper-border-dark: #C9BFB2;
+  /* Editorial Ivory & Warm Stone Foundation */
+  --color-paper-base: #FAF8F5;
+  --color-paper-surface: #F3EFE9;
+  --color-paper-elevated: #EAE4DA;
+  --color-paper-border: #E5DFD5;
+  --color-paper-border-dark: #CEC5B7;
 
-  /* Archival Ink Hierarchy */
-  --color-ink-primary: #1A1816;
-  --color-ink-secondary: #4A4540;
-  --color-ink-muted: #78726A;
-  --color-ink-faint: #A39B91;
+  /* Crisp Scholarly Ink Hierarchy */
+  --color-ink-primary: #141311;
+  --color-ink-secondary: #433F3A;
+  --color-ink-muted: #706A61;
+  --color-ink-faint: #9E968B;
 
-  /* Accents */
-  --color-accent-oxblood: #7A1C1C;
-  --color-accent-oxblood-hover: #5A1212;
-  --color-accent-oxblood-subtle: #F4E8E8;
-  --color-accent-gold: #997530;
-  --color-accent-gold-subtle: #F8F3E8;
-  --color-accent-gold-border: #DEC89B;
+  /* Refined Venetian Crimson & Antique Brass Accents */
+  --color-accent-oxblood: #7C1D26;
+  --color-accent-oxblood-hover: #60141B;
+  --color-accent-oxblood-subtle: #F7ECED;
+  --color-accent-gold: #9A742E;
+  --color-accent-gold-subtle: #FBF6EA;
+  --color-accent-gold-border: #E5D1A7;
 
   /* Entity Categories */
-  --badge-person-bg: #F4E8E8;
-  --badge-person-text: #7A1C1C;
-  --badge-person-border: #E8D0D0;
+  --badge-person-bg: #F7ECED;
+  --badge-person-text: #7C1D26;
+  --badge-person-border: #EAD0D3;
 
-  --badge-location-bg: #EAEBED;
-  --badge-location-text: #2F3E46;
-  --badge-location-border: #D2D5DA;
+  --badge-location-bg: #EDF0F3;
+  --badge-location-text: #2B3D4F;
+  --badge-location-border: #D2DAE2;
 
-  --badge-event-bg: #F8F3E8;
-  --badge-event-text: #997530;
-  --badge-event-border: #EADBBA;
+  --badge-event-bg: #FBF6EA;
+  --badge-event-text: #9A742E;
+  --badge-event-border: #E7D5AE;
 
-  --badge-org-bg: #EAF0EC;
-  --badge-org-text: #2D5A3F;
-  --badge-org-border: #D1DFD5;
+  --badge-org-bg: #EBF3EE;
+  --badge-org-text: #1F573F;
+  --badge-org-border: #CBE0D3;
 
-  --badge-topic-bg: #EFEBF5;
-  --badge-topic-text: #593D88;
-  --badge-topic-border: #DDD5EA;
+  --badge-topic-bg: #F1EEF8;
+  --badge-topic-text: #513B82;
+  --badge-topic-border: #DBD3EE;
 
   /* High-Contrast Dark Viewer Frame (for scans & maps) */
-  --color-surface-dark: #161514;
-  --color-surface-dark-card: #201E1C;
-  --color-surface-dark-border: #32302D;
-  --color-surface-dark-text: #E5E1DC;
+  --color-surface-dark: #141312;
+  --color-surface-dark-card: #1E1C1A;
+  --color-surface-dark-border: #312E2B;
+  --color-surface-dark-text: #EAE6E0;
 
-  /* Shadows */
-  --shadow-sm: 0 1px 3px rgba(26, 24, 22, 0.05);
-  --shadow-md: 0 4px 12px rgba(26, 24, 22, 0.07);
-  --shadow-lg: 0 10px 25px -5px rgba(26, 24, 22, 0.1);
-  --shadow-drawer: -4px 0 24px rgba(26, 24, 22, 0.12);
+  /* Layered Elevation Shadows */
+  --shadow-sm: 0 1px 2px rgba(20, 19, 17, 0.04), 0 1px 3px rgba(20, 19, 17, 0.03);
+  --shadow-md: 0 4px 14px -2px rgba(20, 19, 17, 0.07), 0 2px 6px -1px rgba(20, 19, 17, 0.04);
+  --shadow-lg: 0 12px 28px -6px rgba(20, 19, 17, 0.10), 0 4px 10px -2px rgba(20, 19, 17, 0.04);
+  --shadow-drawer: -6px 0 28px rgba(20, 19, 17, 0.14);
 
-  /* Radii */
-  --radius-xs: 2px;
-  --radius-sm: 4px;
-  --radius-md: 6px;
-  --radius-lg: 8px;
+  /* Modern Sleek Radii */
+  --radius-xs: 5px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
 }
 
 * {
@@ -77,7 +77,8 @@ body {
   background-color: var(--color-paper-base);
   color: var(--color-ink-primary);
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-  line-height: 1.55;
+  font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+  line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   min-height: 100vh;
@@ -85,7 +86,9 @@ body {
 
 /* Typography Helpers */
 .font-display {
-  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-family: 'Newsreader', Georgia, serif;
+  font-optical-sizing: auto;
+  letter-spacing: -0.015em;
 }
 
 .font-body {
@@ -94,39 +97,41 @@ body {
 
 .font-mono {
   font-family: 'JetBrains Mono', monospace;
+  font-variant-numeric: tabular-nums;
 }
 
 /* Layout Utilities */
 .container-research {
-  max-width: 1400px;
+  max-width: 1360px;
   margin: 0 auto;
-  padding: 0 1.5rem;
+  padding: 0 1.75rem;
 }
 
 .container-editorial {
-  max-width: 1140px;
+  max-width: 1120px;
   margin: 0 auto;
-  padding: 0 1.5rem;
+  padding: 0 1.75rem;
 }
 
 /* Archival Cards & Panels */
 .archival-card {
   background-color: #FFFFFF;
   border: 1px solid var(--color-paper-border);
-  border-radius: var(--radius-sm);
-  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
 }
 
 .archival-card:hover {
   border-color: var(--color-paper-border-dark);
   box-shadow: var(--shadow-md);
-  transform: translateY(-1px);
+  transform: translateY(-2px);
 }
 
 .archival-panel {
   background-color: var(--color-paper-surface);
   border: 1px solid var(--color-paper-border);
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-md);
 }
 
 /* Entity Badges */

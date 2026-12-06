@@ -1,7 +1,6 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
-import GlobalNav from '../../components/GlobalNav';
 import {
   Building2,
   Key,
@@ -108,8 +107,6 @@ export default function InstitutionsPage() {
 
   return (
     <div style={{ minHeight: '100vh', backgroundColor: 'var(--color-paper-base)' }}>
-      <GlobalNav />
-
       <main className="container-research" style={{ paddingTop: '2.5rem', paddingBottom: '6rem' }}>
         <div style={{ marginBottom: '2.5rem' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.4rem' }}>
