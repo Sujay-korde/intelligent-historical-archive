@@ -57,7 +57,7 @@ const FRAMEWORK_METADATA: Record<
     description:
       'Measures institutional digitization, custodial governance, preservation protocols, and metadata completeness across 7 Dimensions (P-A-S-S-I-O-N) and 28 Process Areas mapped to CMM Levels 0–5.',
     diagnosticModel: '28 Process Areas (CMM 0–5) + Shannon Entropy H(M)',
-    color: '#2D5A3F',
+    color: 'var(--color-success)',
   },
   KALKI: {
     title: 'KALKI Longitudinal Impact',
@@ -75,7 +75,7 @@ const FRAMEWORK_METADATA: Record<
     description:
       'Governs ethical AI presentation, strict NLI entailment faithfulness (Satya), proper custodial attribution (Asteya), and cultural non-harm (Ahimsa), enforcing circuit breakers for sacred/initiatic heritage.',
     diagnosticModel: 'NLI Faithfulness Gate + Sacred Data Circuit Breaker (Psacred)',
-    color: '#593D88',
+    color: 'var(--color-accent-gold)',
   },
 };
 
@@ -296,9 +296,9 @@ export default function FrameworkAssessmentView({
                       textTransform: 'uppercase',
                       padding: '0.15rem 0.45rem',
                       borderRadius: 'var(--radius-xs)',
-                      backgroundColor: isBlocked ? '#FBEBEB' : '#EAF4EC',
-                      color: isBlocked ? 'var(--color-accent-oxblood)' : '#2D5A3F',
-                      border: `1px solid ${isBlocked ? '#E8C5C5' : '#C5E0CC'}`,
+                      backgroundColor: isBlocked ? 'var(--color-accent-oxblood-subtle)' : 'var(--color-success-tint)',
+                      color: isBlocked ? 'var(--color-accent-oxblood)' : 'var(--color-success)',
+                      border: `1px solid ${isBlocked ? 'rgba(124,29,38,0.22)' : 'var(--color-success-border)'}`,
                     }}
                   >
                     {isBlocked ? 'BLOCKED' : 'COMPLETED'}
@@ -429,11 +429,11 @@ export default function FrameworkAssessmentView({
                 borderRadius: 'var(--radius-xs)',
                 backgroundColor:
                   currentRun.run_status === 'BLOCKED'
-                    ? '#FDF4F4'
-                    : 'var(--color-paper-base)',
+                    ? 'var(--color-accent-oxblood-subtle)'
+                    : '#FFFFFF',
                 border:
                   currentRun.run_status === 'BLOCKED'
-                    ? '1px solid #E8C5C5'
+                    ? '1px solid rgba(124,29,38,0.25)'
                     : '1px solid var(--color-paper-border)',
                 marginBottom: '1.75rem',
               }}
@@ -442,7 +442,7 @@ export default function FrameworkAssessmentView({
                 {currentRun.run_status === 'BLOCKED' ? (
                   <ShieldAlert size={34} color="var(--color-accent-oxblood)" />
                 ) : (
-                  <ShieldCheck size={34} color="#2D5A3F" />
+                  <ShieldCheck size={34} color="var(--color-success)" />
                 )}
 
                 <div>

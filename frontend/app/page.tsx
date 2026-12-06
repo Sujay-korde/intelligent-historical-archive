@@ -87,52 +87,29 @@ export default function HomePage() {
       </section>
 
       {/* Selected Curated Archival Objects */}
-      <section className="container-research" style={{ marginTop: '3.5rem' }}>
+      <section className="container-research" style={{ marginTop: '48px' }}>
         <div
           style={{
             display: 'flex',
             justifyContent: 'space-between',
             alignItems: 'flex-end',
-            marginBottom: '1.5rem',
+            marginBottom: '24px',
             borderBottom: '1px solid var(--color-paper-border)',
-            paddingBottom: '0.75rem',
+            paddingBottom: '12px',
           }}
         >
-          <div>
-            <span
-              style={{
-                fontSize: '0.75rem',
-                fontWeight: 600,
-                textTransform: 'uppercase',
-                letterSpacing: '0.06em',
-                color: 'var(--color-accent-oxblood)',
-              }}
-            >
-              Primary Sources
-            </span>
-            <h2
-              className="font-display"
-              style={{
-                fontSize: '2rem',
-                fontWeight: 600,
-                color: 'var(--color-ink-primary)',
-                marginTop: '0.2rem',
-              }}
-            >
-              Curated Archival Objects
-            </h2>
-          </div>
+          <h2 className="h2-section">Curated Archival Objects</h2>
 
           <a
             href="/explore"
             style={{
               color: 'var(--color-accent-oxblood)',
               textDecoration: 'none',
-              fontWeight: 600,
-              fontSize: '0.9rem',
+              fontWeight: 500,
+              fontSize: '0.875rem',
               display: 'inline-flex',
               alignItems: 'center',
-              gap: '0.3rem',
+              gap: '4px',
             }}
           >
             <span>View All Records</span>
@@ -145,7 +122,7 @@ export default function HomePage() {
           style={{
             display: 'grid',
             gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))',
-            gap: '1.5rem',
+            gap: '24px',
           }}
         >
           {featuredDocs.length > 0 ? (
@@ -154,39 +131,33 @@ export default function HomePage() {
                 key={doc.id}
                 className="archival-card"
                 style={{
-                  padding: '1.5rem',
+                  padding: '24px',
                   display: 'flex',
                   flexDirection: 'column',
                   justifyContent: 'space-between',
-                  minHeight: '220px',
+                  minHeight: '200px',
                 }}
               >
                 <div>
                   <div
+                    className="meta-mono"
                     style={{
                       display: 'flex',
                       justifyContent: 'space-between',
                       alignItems: 'center',
-                      fontSize: '0.75rem',
-                      color: 'var(--color-ink-muted)',
                       textTransform: 'uppercase',
-                      letterSpacing: '0.04em',
-                      marginBottom: '0.5rem',
+                      marginBottom: '8px',
                     }}
                   >
                     <span>{doc.record_type}</span>
-                    <span>{doc.source?.replace('_', ' ')}</span>
+                    <span>{doc.source?.replace(/_/g, ' ')}</span>
                   </div>
 
                   <a
                     href={`/documents/${doc.id}`}
-                    className="font-display"
+                    className="h3-card clamp-2"
                     style={{
-                      fontSize: '1.3rem',
-                      fontWeight: 600,
-                      color: 'var(--color-ink-primary)',
                       textDecoration: 'none',
-                      lineHeight: 1.3,
                       display: 'block',
                     }}
                   >
@@ -195,14 +166,11 @@ export default function HomePage() {
 
                   {doc.description && (
                     <p
+                      className="clamp-2"
                       style={{
-                        fontSize: '0.825rem',
+                        fontSize: '0.875rem',
                         color: 'var(--color-ink-secondary)',
-                        marginTop: '0.4rem',
-                        display: '-webkit-box',
-                        WebkitLineClamp: 2,
-                        WebkitBoxOrient: 'vertical',
-                        overflow: 'hidden',
+                        marginTop: '8px',
                         lineHeight: 1.5,
                       }}
                     >
@@ -211,20 +179,20 @@ export default function HomePage() {
                   )}
                 </div>
 
-                <div style={{ paddingTop: '1rem', borderTop: '1px solid var(--color-paper-border)', marginTop: '1rem' }}>
+                <div style={{ paddingTop: '12px', borderTop: '1px solid var(--color-paper-border)', marginTop: '16px' }}>
                   <a
                     href={`/documents/${doc.id}`}
                     style={{
                       color: 'var(--color-accent-oxblood)',
                       textDecoration: 'none',
-                      fontSize: '0.825rem',
-                      fontWeight: 600,
+                      fontSize: '0.8125rem',
+                      fontWeight: 500,
                       display: 'inline-flex',
                       alignItems: 'center',
-                      gap: '0.3rem',
+                      gap: '4px',
                     }}
                   >
-                    <span>Examine Artifact</span>
+                    <span>Inspect Record</span>
                     <ArrowRight size={13} />
                   </a>
                 </div>

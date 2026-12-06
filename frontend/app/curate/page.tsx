@@ -134,18 +134,18 @@ export default function CurationQueuePage() {
           <div
             style={{
               padding: '0.9rem 1.25rem',
-              backgroundColor: '#ECFDF5',
-              border: '1px solid #A7F3D0',
+              backgroundColor: 'var(--color-success-tint)',
+              border: '1px solid var(--color-success-border)',
               borderRadius: 'var(--radius-sm)',
-              marginBottom: '1.5rem',
-              color: '#065F46',
+              marginBottom: '24px',
+              color: 'var(--color-success-on-tint)',
               fontSize: '0.875rem',
               display: 'flex',
               alignItems: 'center',
               gap: '0.5rem',
             }}
           >
-            <CheckCircle2 size={16} color="#059669" />
+            <CheckCircle2 size={16} color="var(--color-success)" />
             <span>{actionSuccess}</span>
           </div>
         )}
@@ -179,18 +179,19 @@ export default function CurationQueuePage() {
                       key={d.id}
                       onClick={() => handleSelectDoc(d)}
                       style={{
-                        padding: '0.85rem 1rem',
+                        padding: '12px 16px',
                         borderRadius: 'var(--radius-sm)',
-                        backgroundColor: isSelected ? 'var(--color-accent-oxblood-subtle)' : 'var(--color-paper-surface)',
+                        backgroundColor: isSelected ? '#FFFFFF' : 'var(--color-paper-base)',
                         border: isSelected ? '1px solid var(--color-accent-oxblood)' : '1px solid var(--color-paper-border)',
                         cursor: 'pointer',
-                        transition: 'all 0.15s ease',
+                        transition: 'border-color 120ms ease-out, background-color 120ms ease-out',
                       }}
                     >
-                      <div style={{ fontSize: '0.725rem', color: 'var(--color-ink-muted)', textTransform: 'uppercase', marginBottom: '0.2rem' }}>
-                        {d.record_type} • v{d.document_version || 1} • {d.verification_status}
+                      <div className="meta-mono" style={{ display: 'flex', justifyContent: 'space-between', textTransform: 'uppercase', marginBottom: '4px' }}>
+                        <span>{d.record_type}</span>
+                        <span>{d.verification_status}</span>
                       </div>
-                      <strong style={{ fontSize: '0.85rem', color: 'var(--color-ink-primary)', display: 'block', lineHeight: 1.3 }}>
+                      <strong className="clamp-2" style={{ fontFamily: 'var(--font-display)', fontSize: '1.05rem', fontWeight: 500, color: 'var(--color-ink-primary)', lineHeight: 1.3 }}>
                         {d.title}
                       </strong>
                     </div>
@@ -399,9 +400,9 @@ export default function CurationQueuePage() {
                     onClick={() => handleAction('APPROVE')}
                     className="btn-archival"
                     style={{
-                      backgroundColor: '#059669',
+                      backgroundColor: 'var(--color-success)',
                       color: '#FFFFFF',
-                      borderColor: '#047857',
+                      borderColor: 'var(--color-success)',
                       fontSize: '0.85rem',
                       display: 'inline-flex',
                       alignItems: 'center',

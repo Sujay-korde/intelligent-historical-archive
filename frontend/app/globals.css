@@ -27,6 +27,15 @@
   --color-accent-gold-on-tint: #5F4100;
   --color-accent-gold-border: rgba(154, 116, 46, 0.30);
 
+  --color-success: #1F5E3B;
+  --color-success-tint: #EBF5EE;
+  --color-success-on-tint: #143D26;
+  --color-success-border: rgba(31, 94, 59, 0.24);
+
+  --color-warning: #8A5300;
+  --color-warning-tint: #FFF4E5;
+  --color-warning-on-tint: #5C3700;
+
   --color-paper-border-dark: #CEC5BB;
 
   /* Entity Categories (low-saturation museum taxonomy) */

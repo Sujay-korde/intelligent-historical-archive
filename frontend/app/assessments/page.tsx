@@ -42,9 +42,9 @@ const FRAMEWORK_SPECS = [
     code: 'PASSIONIT',
     name: 'PASSIONIT Archival Maturity',
     level: 'Meso-Level (Institutional Batch)',
-    color: '#2D5A3F',
-    bgColor: '#EAF4EC',
-    borderColor: '#C5E0CC',
+    color: 'var(--color-success)',
+    bgColor: 'var(--color-success-tint)',
+    borderColor: 'var(--color-paper-border)',
     model: '7 Dimensions, 28 Process Areas (CMM 0–5) + Shannon Entropy H(M)',
     dimensions: 'Probing, Acting, Scoping, Setting, Innovating, Owning, Nurturing',
     gate: 'Maturity < CMM Level 2 restricts automated open-access certification',
@@ -68,9 +68,9 @@ const FRAMEWORK_SPECS = [
     code: 'AIDHARMA',
     name: 'AIDHARMA Ethical AI Guardrails',
     level: 'Meta-Level (AI Model & Ethics)',
-    color: '#593D88',
-    bgColor: '#EFEBF5',
-    borderColor: '#DDD5EA',
+    color: 'var(--color-accent-gold)',
+    bgColor: 'var(--color-accent-gold-subtle)',
+    borderColor: 'var(--color-accent-gold-border)',
     model: 'NLI Entailment Faithfulness (Ffaith) + Sacred Data Circuit Breaker (Psacred)',
     dimensions: 'Satya (0.30), Asteya (0.25), Ahimsa (0.20), Swadharma (0.15), Aparigraha (0.10)',
     gate: 'Psacred = 1.0 (Sacred/Initiatic Data) → BLOCKS direct AI generation & public indexing',
@@ -194,7 +194,7 @@ export default function FrameworksGovernancePage() {
             >
               4 Active
             </div>
-            <span style={{ fontSize: '0.75rem', color: '#2D5A3F', fontWeight: 600 }}>
+            <span style={{ fontSize: '0.75rem', color: 'var(--color-success)', fontWeight: 600 }}>
               v1.0-draft Specification
             </span>
           </div>
@@ -214,8 +214,8 @@ export default function FrameworksGovernancePage() {
               style={{
                 fontSize: '1.8rem',
                 fontWeight: 700,
-                color: '#2D5A3F',
-                fontFamily: 'monospace',
+                color: 'var(--color-success)',
+                fontFamily: 'var(--font-mono)',
                 marginTop: '0.2rem',
               }}
             >
@@ -625,8 +625,8 @@ export default function FrameworksGovernancePage() {
                               textTransform: 'uppercase',
                               padding: '0.15rem 0.5rem',
                               borderRadius: 'var(--radius-xs)',
-                              backgroundColor: isBlocked ? '#FBEBEB' : '#EAF4EC',
-                              color: isBlocked ? 'var(--color-accent-oxblood)' : '#2D5A3F',
+                              backgroundColor: isBlocked ? 'var(--color-accent-oxblood-subtle)' : 'var(--color-success-tint)',
+                              color: isBlocked ? 'var(--color-accent-oxblood)' : 'var(--color-success)',
                               border: `1px solid ${isBlocked ? '#E8C5C5' : '#C5E0CC'}`,
                             }}
                           >

@@ -82,10 +82,10 @@ export default function CollectionsPage() {
                     gap: '0.3rem',
                     fontSize: '0.7rem',
                     fontWeight: 600,
-                    color: '#2D8A4E',
-                    backgroundColor: '#EAF0EC',
-                    padding: '0.15rem 0.5rem',
-                    borderRadius: 'var(--radius-xs)',
+                    color: 'var(--color-success-on-tint)',
+                    backgroundColor: 'var(--color-success-tint)',
+                    padding: '4px 10px',
+                    borderRadius: 'var(--radius-full)',
                   }}
                 >
                   <CheckCircle2 size={12} />
