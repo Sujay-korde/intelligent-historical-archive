@@ -134,7 +134,7 @@ export default function GlobalNav() {
         </Link>
 
         {/* Scrollable Single-Line Navigation Tabs */}
-        <nav aria-label="Primary" className="nav-tabs-scroll" style={{ flex: 1, justifyContent: 'center' }}>
+        <nav aria-label="Primary" className="nav-tabs-scroll" style={{ flex: 1, minWidth: 0, justifyContent: 'flex-start' }}>
           {navLinks.map((item) => {
             const isActive = pathname === item.href || (item.href !== '/' && pathname.startsWith(item.href));
             const Icon = item.icon;
