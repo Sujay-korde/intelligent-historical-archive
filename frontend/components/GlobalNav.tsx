@@ -2,12 +2,13 @@
 
 import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { usePathname } from 'next/navigation';
+import { usePathname, useRouter } from 'next/navigation';
 import { Search, Layers, BookOpen, Compass, Info, UploadCloud, Building2, Edit3, ShieldCheck } from 'lucide-react';
 import { getHealthStatus } from '../lib/api';
 
 export default function GlobalNav() {
   const pathname = usePathname();
+  const router = useRouter();
   const [systemOnline, setSystemOnline] = useState<boolean>(true);
 
   useEffect(() => {
@@ -15,6 +16,23 @@ export default function GlobalNav() {
       .then((h) => setSystemOnline(h?.status === 'healthy' || h?.status === 'ok'))
       .catch(() => setSystemOnline(false));
   }, []);
+
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        const searchEl = document.querySelector<HTMLInputElement>('[data-archival-search="true"]');
+        if (searchEl) {
+          searchEl.focus();
+          searchEl.select();
+        } else {
+          router.push('/explore');
+        }
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [router]);
 
   const navLinks = [
     { href: '/explore', label: 'Explore', icon: Compass },
@@ -27,13 +45,23 @@ export default function GlobalNav() {
     { href: '/about', label: 'About', icon: Info },
   ];
 
+  const handleShortcutClick = () => {
+    const searchEl = document.querySelector<HTMLInputElement>('[data-archival-search="true"]');
+    if (searchEl) {
+      searchEl.focus();
+      searchEl.select();
+    } else {
+      router.push('/explore');
+    }
+  };
+
   return (
     <header
       style={{
         borderBottom: '1px solid var(--color-paper-border)',
-        backgroundColor: 'rgba(250, 248, 245, 0.88)',
-        backdropFilter: 'blur(12px)',
-        WebkitBackdropFilter: 'blur(12px)',
+        backgroundColor: 'rgba(250, 248, 245, 0.90)',
+        backdropFilter: 'blur(8px)',
+        WebkitBackdropFilter: 'blur(8px)',
         position: 'sticky',
         top: 0,
         zIndex: 100,
@@ -45,8 +73,8 @@ export default function GlobalNav() {
           display: 'flex',
           justifyContent: 'space-between',
           alignItems: 'center',
-          height: '64px',
-          gap: '1rem',
+          minHeight: '64px',
+          gap: '16px',
         }}
       >
         {/* Brand Masthead */}
@@ -56,34 +84,33 @@ export default function GlobalNav() {
             textDecoration: 'none',
             display: 'flex',
             alignItems: 'center',
-            gap: '0.65rem',
+            gap: '12px',
             flexShrink: 0,
           }}
         >
           <span
             style={{
-              width: '28px',
-              height: '28px',
-              borderRadius: '7px',
-              background: 'linear-gradient(135deg, var(--color-accent-oxblood), #541219)',
-              color: '#FAF8F5',
+              width: '32px',
+              height: '32px',
+              borderRadius: '8px',
+              backgroundColor: 'var(--color-accent-oxblood)',
+              color: '#FFFFFF',
               display: 'inline-flex',
               alignItems: 'center',
               justifyContent: 'center',
-              fontFamily: 'Newsreader, Georgia, serif',
-              fontWeight: 700,
-              fontSize: '0.95rem',
+              fontFamily: 'var(--font-display)',
+              fontWeight: 600,
+              fontSize: '1rem',
               letterSpacing: '0.02em',
-              boxShadow: 'var(--shadow-sm)',
             }}
           >
             IA
           </span>
-          <div style={{ display: 'flex', flexDirection: 'column', lineHeight: 1.1 }}>
+          <div style={{ display: 'flex', flexDirection: 'column', lineHeight: 1.15 }}>
             <span
               className="font-display"
               style={{
-                fontSize: '1.15rem',
+                fontSize: '1.125rem',
                 fontWeight: 600,
                 letterSpacing: '-0.01em',
                 color: 'var(--color-ink-primary)',
@@ -93,12 +120,12 @@ export default function GlobalNav() {
               Intelligent Archive
             </span>
             <span
+              className="meta-mono"
               style={{
-                fontSize: '0.66rem',
+                fontSize: '0.6875rem',
                 color: 'var(--color-ink-muted)',
-                letterSpacing: '0.06em',
+                letterSpacing: '0.04em',
                 textTransform: 'uppercase',
-                fontWeight: 500,
               }}
             >
               Connected Memory
@@ -106,16 +133,8 @@ export default function GlobalNav() {
           </div>
         </Link>
 
-        {/* Primary Navigation Links */}
-        <nav
-          style={{
-            display: 'flex',
-            gap: '0.15rem',
-            alignItems: 'center',
-            overflowX: 'auto',
-            scrollbarWidth: 'none',
-          }}
-        >
+        {/* Scrollable Single-Line Navigation Tabs */}
+        <nav aria-label="Primary" className="nav-tabs-scroll" style={{ flex: 1, justifyContent: 'center' }}>
           {navLinks.map((item) => {
             const isActive = pathname === item.href || (item.href !== '/' && pathname.startsWith(item.href));
             const Icon = item.icon;
@@ -124,75 +143,75 @@ export default function GlobalNav() {
                 key={item.href}
                 href={item.href}
                 style={{
+                  position: 'relative',
                   display: 'inline-flex',
                   alignItems: 'center',
-                  gap: '0.35rem',
-                  padding: '0.42rem 0.7rem',
-                  borderRadius: 'var(--radius-sm)',
-                  fontSize: '0.825rem',
+                  gap: '6px',
+                  height: '64px',
+                  padding: '0 12px',
+                  fontSize: '0.8125rem',
                   fontWeight: isActive ? 600 : 500,
                   color: isActive ? 'var(--color-accent-oxblood)' : 'var(--color-ink-secondary)',
-                  backgroundColor: isActive ? 'var(--color-accent-oxblood-subtle)' : 'transparent',
                   textDecoration: 'none',
                   whiteSpace: 'nowrap',
-                  transition: 'all 0.15s ease',
+                  borderBottom: isActive ? '2px solid var(--color-accent-oxblood)' : '2px solid transparent',
+                  transition: 'color 150ms ease, border-color 150ms ease',
                 }}
               >
-                <Icon size={14} strokeWidth={isActive ? 2.2 : 1.8} color={isActive ? 'var(--color-accent-oxblood)' : 'var(--color-ink-muted)'} />
-                {item.label}
+                <Icon size={14} strokeWidth={isActive ? 2.1 : 1.75} color={isActive ? 'var(--color-accent-oxblood)' : 'var(--color-ink-muted)'} />
+                <span>{item.label}</span>
               </Link>
             );
           })}
         </nav>
 
-        {/* Quick Search & System Status Indicator */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', flexShrink: 0 }}>
-          <Link
-            href="/explore"
+        {/* Interactive Search Shortcut & Live Status */}
+        <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexShrink: 0 }}>
+          <button
+            type="button"
+            onClick={handleShortcutClick}
+            title="Jump to Archive Search (⌘K)"
             style={{
               display: 'inline-flex',
               alignItems: 'center',
-              gap: '0.5rem',
-              padding: '0.38rem 0.75rem',
-              borderRadius: 'var(--radius-sm)',
+              gap: '8px',
+              minHeight: '36px',
+              padding: '6px 10px',
+              borderRadius: 'var(--radius-md)',
               border: '1px solid var(--color-paper-border)',
               backgroundColor: '#FFFFFF',
               color: 'var(--color-ink-muted)',
-              fontSize: '0.78rem',
-              textDecoration: 'none',
+              fontFamily: 'var(--font-body)',
+              fontSize: '0.8125rem',
+              fontWeight: 500,
+              cursor: 'pointer',
               whiteSpace: 'nowrap',
-              boxShadow: 'var(--shadow-sm)',
+              transition: 'border-color 150ms ease, box-shadow 150ms ease',
             }}
           >
             <Search size={13} />
             <span>Search</span>
             <kbd
               style={{
-                background: 'var(--color-paper-surface)',
-                padding: '0.05rem 0.35rem',
-                borderRadius: '4px',
-                fontSize: '0.68rem',
-                fontFamily: 'JetBrains Mono, monospace',
+                backgroundColor: 'var(--color-paper-surface)',
+                color: 'var(--color-ink-muted)',
+                padding: '2px 6px',
+                borderRadius: 'var(--radius-xs)',
+                fontSize: '0.75rem',
+                fontFamily: 'var(--font-mono)',
                 border: '1px solid var(--color-paper-border)',
               }}
             >
               ⌘K
             </kbd>
-          </Link>
+          </button>
 
           <div
+            className="pill-status"
             style={{
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: '0.4rem',
-              fontSize: '0.74rem',
-              fontWeight: 500,
               color: systemOnline ? '#1F573F' : 'var(--color-accent-oxblood)',
-              backgroundColor: systemOnline ? '#EBF3EE' : 'var(--color-accent-oxblood-subtle)',
-              border: `1px solid ${systemOnline ? '#CBE0D3' : '#EAD0D3'}`,
-              padding: '0.28rem 0.65rem',
-              borderRadius: '999px',
-              whiteSpace: 'nowrap',
+              backgroundColor: systemOnline ? 'rgba(31, 87, 63, 0.08)' : 'var(--color-accent-oxblood-subtle)',
+              border: `1px solid ${systemOnline ? 'rgba(31, 87, 63, 0.22)' : 'rgba(124, 29, 38, 0.22)'}`,
             }}
             title="PostgreSQL 16 & pgvector Live Engine"
           >
@@ -200,8 +219,8 @@ export default function GlobalNav() {
               style={{
                 width: '6px',
                 height: '6px',
-                borderRadius: '50%',
-                backgroundColor: systemOnline ? '#218358' : '#B91C1C',
+                borderRadius: 'var(--radius-full)',
+                backgroundColor: systemOnline ? '#1F573F' : 'var(--color-accent-oxblood)',
                 display: 'inline-block',
               }}
             />

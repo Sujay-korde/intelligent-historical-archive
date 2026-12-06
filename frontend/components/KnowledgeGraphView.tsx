@@ -102,7 +102,7 @@ export default function KnowledgeGraphView({ initialData, initialFocus = '' }: K
         ctx.beginPath();
         ctx.moveTo(src.x, src.y);
         ctx.lineTo(tgt.x, tgt.y);
-        ctx.strokeStyle = isHighlighted ? '#7A1C1C' : '#E2DACF';
+        ctx.strokeStyle = isHighlighted ? '#7C1D26' : '#E5DFD5';
         ctx.lineWidth = isHighlighted ? 2.5 : 1;
         ctx.stroke();
 
@@ -110,7 +110,7 @@ export default function KnowledgeGraphView({ initialData, initialFocus = '' }: K
         if (isHighlighted && edge.relationship) {
           const midX = (src.x + tgt.x) / 2;
           const midY = (src.y + tgt.y) / 2;
-          ctx.fillStyle = '#7A1C1C';
+          ctx.fillStyle = '#7C1D26';
           ctx.font = '10px Inter, sans-serif';
           ctx.textAlign = 'center';
           ctx.fillText(edge.relationship, midX, midY - 6);
@@ -127,9 +127,9 @@ export default function KnowledgeGraphView({ initialData, initialFocus = '' }: K
 
         // Node fill color by group
         if (node.group === 'document') {
-          ctx.fillStyle = isSelected ? '#7A1C1C' : '#1A1816';
+          ctx.fillStyle = isSelected ? '#7C1D26' : '#141311';
         } else if (node.group === 'PERSON') {
-          ctx.fillStyle = isSelected ? '#7A1C1C' : '#F4E8E8';
+          ctx.fillStyle = isSelected ? '#7C1D26' : '#F3EFE9';
         } else if (node.group === 'LOCATION') {
           ctx.fillStyle = isSelected ? '#2F3E46' : '#EAEBED';
         } else if (node.group === 'EVENT') {
@@ -140,7 +140,7 @@ export default function KnowledgeGraphView({ initialData, initialFocus = '' }: K
         ctx.fill();
 
         // Node border
-        ctx.strokeStyle = isSelected ? '#7A1C1C' : isHovered ? '#1A1816' : '#C9BFB2';
+        ctx.strokeStyle = isSelected ? '#7C1D26' : isHovered ? '#141311' : '#CFC6B8';
         ctx.lineWidth = isSelected ? 3 : isHovered ? 2 : 1;
         ctx.stroke();
 
@@ -156,7 +156,7 @@ export default function KnowledgeGraphView({ initialData, initialFocus = '' }: K
         // Full label beneath if selected or hovered
         if (isSelected || isHovered) {
           ctx.fillStyle = '#1A1816';
-          ctx.font = '12px Cormorant Garamond, serif';
+          ctx.font = '12px Newsreader, serif';
           ctx.fillText(node.label, node.x, node.y + node.radius + 14);
         }
       });
@@ -305,7 +305,7 @@ export default function KnowledgeGraphView({ initialData, initialFocus = '' }: K
           }}
         >
           {[
-            { key: 'PERSON', label: 'People', color: '#7A1C1C' },
+            { key: 'PERSON', label: 'People', color: '#7C1D26' },
             { key: 'LOCATION', label: 'Places', color: '#2F3E46' },
             { key: 'EVENT', label: 'Events', color: '#997530' },
             { key: 'document', label: 'Documents', color: '#1A1816' },

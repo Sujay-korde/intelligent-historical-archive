@@ -21,6 +21,8 @@ export default function ArchiveSearchInput({
   const [semanticWeight, setSemanticWeight] = useState(0.7);
   const [showFilters, setShowFilters] = useState(false);
 
+  const [focused, setFocused] = useState(false);
+
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (query.trim()) {
@@ -40,26 +42,32 @@ export default function ArchiveSearchInput({
           style={{
             display: 'flex',
             alignItems: 'center',
+            gap: '8px',
+            minHeight: '48px',
             backgroundColor: '#FFFFFF',
-            border: '1px solid var(--color-paper-border-dark)',
+            border: focused ? '1px solid var(--color-accent-oxblood)' : '1px solid var(--color-paper-border)',
             borderRadius: 'var(--radius-md)',
-            boxShadow: 'var(--shadow-md)',
-            padding: '0.45rem 0.55rem 0.45rem 1.15rem',
-            transition: 'border-color 0.2s, box-shadow 0.2s',
+            boxShadow: focused ? '0 0 0 3px var(--color-focus-ring)' : 'var(--shadow-sm)',
+            padding: '6px 6px 6px 14px',
+            transition: 'border-color 150ms ease, box-shadow 150ms ease',
           }}
         >
-          <Search size={20} color="var(--color-ink-muted)" style={{ marginRight: '0.75rem', flexShrink: 0 }} />
+          <Search size={18} color="var(--color-ink-muted)" style={{ flexShrink: 0 }} />
           <input
             type="text"
+            data-archival-search="true"
             value={query}
+            onFocus={() => setFocused(true)}
+            onBlur={() => setFocused(false)}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search speeches, correspondents, historical events, manuscripts..."
+            placeholder="Search manuscripts, speeches, historical events, or creators..."
             style={{
               width: '100%',
+              minHeight: '36px',
               border: 'none',
               outline: 'none',
-              fontSize: '1.05rem',
-              fontFamily: 'Inter, sans-serif',
+              fontSize: '1rem',
+              fontFamily: 'var(--font-body)',
               backgroundColor: 'transparent',
               color: 'var(--color-ink-primary)',
             }}
@@ -68,13 +76,15 @@ export default function ArchiveSearchInput({
             <button
               type="button"
               onClick={() => setQuery('')}
+              aria-label="Clear search query"
               style={{
                 background: 'none',
                 border: 'none',
                 cursor: 'pointer',
                 color: 'var(--color-ink-muted)',
-                padding: '0.2rem',
-                marginRight: '0.5rem',
+                padding: '6px',
+                borderRadius: 'var(--radius-xs)',
+                display: 'inline-flex',
               }}
             >
               <X size={16} />
@@ -83,7 +93,7 @@ export default function ArchiveSearchInput({
           <button
             type="submit"
             className="btn-archival btn-oxblood"
-            style={{ padding: '0.65rem 1.4rem', fontSize: '0.9rem', flexShrink: 0 }}
+            style={{ minHeight: '40px', padding: '8px 16px', flexShrink: 0 }}
           >
             <span>Search</span>
             <ArrowRight size={15} />

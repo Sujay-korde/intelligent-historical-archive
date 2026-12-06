@@ -492,7 +492,7 @@ export default function ArchivalViewer({
                   backgroundColor: '#FAF7F0',
                   padding: '2.5rem 3rem',
                   color: 'var(--color-ink-primary)',
-                  fontFamily: 'Cormorant Garamond, Georgia, serif',
+                  fontFamily: 'var(--font-display)',
                   lineHeight: 1.85,
                 }}
               >
@@ -592,7 +592,7 @@ export default function ArchivalViewer({
               color: 'var(--color-ink-primary)',
               lineHeight: 1.75,
               fontSize: '1rem',
-              fontFamily: 'Cormorant Garamond, Georgia, serif',
+              fontFamily: 'var(--font-display)',
             }}
           >
             <h3
@@ -602,7 +602,7 @@ export default function ArchivalViewer({
                 borderBottom: '1px solid var(--color-paper-border)',
                 paddingBottom: '0.5rem',
                 marginBottom: '1.5rem',
-                fontFamily: 'Cormorant Garamond, Georgia, serif',
+                fontFamily: 'var(--font-display)',
               }}
             >
               Archival Transcription & Normalized Text

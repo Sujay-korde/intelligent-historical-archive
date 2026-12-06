@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import './globals.css';
 import GlobalNav from '../components/GlobalNav';
 
@@ -25,49 +26,48 @@ export default function RootLayout({
           style={{
             borderTop: '1px solid var(--color-paper-border)',
             backgroundColor: 'var(--color-paper-surface)',
-            padding: '3rem 0',
-            marginTop: '5rem',
+            padding: '48px 0',
+            marginTop: '56px',
             color: 'var(--color-ink-muted)',
-            fontSize: '0.85rem',
+            fontSize: '0.875rem',
           }}
         >
           <div className="container-editorial" style={{ textAlign: 'center' }}>
             <div
               className="font-display"
               style={{
-                fontSize: '1.2rem',
+                fontSize: '1.25rem',
                 color: 'var(--color-ink-primary)',
                 fontWeight: 600,
-                textTransform: 'uppercase',
-                letterSpacing: '0.04em',
-                marginBottom: '0.5rem',
+                letterSpacing: '-0.01em',
+                marginBottom: '8px',
               }}
             >
               The Intelligent Historical Archive
             </div>
-            <p style={{ maxWidth: '600px', margin: '0 auto 1.5rem', lineHeight: 1.6 }}>
-              Preserving original historical sources with high-fidelity archival provenance, dense semantic indexing via PostgreSQL pgvector, and Google Gemini knowledge enrichment.
+            <p className="prose-measure" style={{ margin: '0 auto 24px', fontSize: '0.875rem' }}>
+              Preserving primary historical sources with immutable archival provenance, dense semantic indexing via PostgreSQL pgvector, and multi-framework evaluation.
             </p>
-            <div style={{ display: 'flex', justifyContent: 'center', gap: '1.5rem', fontSize: '0.8rem' }}>
-              <a href="/explore" style={{ color: 'var(--color-accent-oxblood)', textDecoration: 'none' }}>
+            <div style={{ display: 'flex', justifyContent: 'center', flexWrap: 'wrap', gap: '24px', fontSize: '0.8125rem', fontWeight: 500 }}>
+              <Link href="/explore" style={{ color: 'var(--color-accent-oxblood)', textDecoration: 'none' }}>
                 Explore Archive
-              </a>
-              <a href="/connections" style={{ color: 'var(--color-accent-oxblood)', textDecoration: 'none' }}>
+              </Link>
+              <Link href="/connections" style={{ color: 'var(--color-accent-oxblood)', textDecoration: 'none' }}>
                 Knowledge Graph
-              </a>
-              <a href="/collections" style={{ color: 'var(--color-accent-oxblood)', textDecoration: 'none' }}>
+              </Link>
+              <Link href="/collections" style={{ color: 'var(--color-accent-oxblood)', textDecoration: 'none' }}>
                 Collections
-              </a>
-              <a href="/about" style={{ color: 'var(--color-accent-oxblood)', textDecoration: 'none' }}>
-                About & Provenance
-              </a>
+              </Link>
+              <Link href="/about" style={{ color: 'var(--color-accent-oxblood)', textDecoration: 'none' }}>
+                About &amp; Provenance
+              </Link>
               <a
                 href={`${process.env.NEXT_PUBLIC_API_URL || ''}/api/v1/docs`}
                 target="_blank"
                 rel="noreferrer"
                 style={{ color: 'var(--color-ink-muted)', textDecoration: 'none' }}
               >
-                FastAPI Docs
+                API Docs
               </a>
             </div>
           </div>

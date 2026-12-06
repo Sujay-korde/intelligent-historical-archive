@@ -33,12 +33,12 @@ export default function AboutPage() {
         </h1>
         <p
           style={{
-            fontSize: '1.1rem',
+            fontSize: '1.125rem',
             color: 'var(--color-ink-secondary)',
-            maxWidth: '600px',
-            margin: '0.75rem auto 0',
-            lineHeight: 1.65,
-            fontFamily: 'Cormorant Garamond, Georgia, serif',
+            maxWidth: '60ch',
+            margin: '12px auto 0',
+            lineHeight: 1.6,
+            fontFamily: 'var(--font-display)',
             fontStyle: 'italic',
           }}
         >

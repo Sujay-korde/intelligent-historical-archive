@@ -1,68 +1,92 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400&display=swap');
 
 :root {
-  /* Editorial Ivory & Warm Stone Foundation */
-  --color-paper-base: #FAF8F5;
-  --color-paper-surface: #F3EFE9;
-  --color-paper-elevated: #EAE4DA;
-  --color-paper-border: #E5DFD5;
-  --color-paper-border-dark: #CEC5B7;
+  /* 1. Surfaces (3-step elevation) */
+  --color-paper-base: #FAF8F5;      /* Canvas background */
+  --color-paper-elevated-card: #FFFFFF; /* Elevated cards, modals, inputs */
+  --color-paper-surface: #F3EFE9;   /* Inset panels, sidebars, toolbars */
+  --color-paper-elevated: #F3EFE9;  /* Alias for inset surface consistency */
+  --color-paper-border: #E5DFD5;    /* Hairline dividers */
+  --color-paper-border-dark: #CFC6B8;
 
-  /* Crisp Scholarly Ink Hierarchy */
+  /* 2. Text Ink Hierarchy (WCAG AA compliant) */
   --color-ink-primary: #141311;
   --color-ink-secondary: #433F3A;
-  --color-ink-muted: #706A61;
-  --color-ink-faint: #9E968B;
+  --color-ink-muted: #5E5850;
+  --color-ink-faint: #5E5850;
 
-  /* Refined Venetian Crimson & Antique Brass Accents */
+  /* 3. Strict Brand & Archival Accents */
   --color-accent-oxblood: #7C1D26;
   --color-accent-oxblood-hover: #60141B;
-  --color-accent-oxblood-subtle: #F7ECED;
-  --color-accent-gold: #9A742E;
-  --color-accent-gold-subtle: #FBF6EA;
-  --color-accent-gold-border: #E5D1A7;
+  --color-accent-oxblood-subtle: rgba(124, 29, 38, 0.08);
+  --color-focus-ring: rgba(124, 29, 38, 0.20);
 
-  /* Entity Categories */
-  --badge-person-bg: #F7ECED;
+  --color-accent-gold: #7A5B20;
+  --color-accent-gold-raw: #9A742E;
+  --color-accent-gold-subtle: rgba(154, 116, 46, 0.10);
+  --color-accent-gold-border: rgba(154, 116, 46, 0.28);
+
+  /* Entity Categories (low-saturation museum taxonomy) */
+  --badge-person-bg: rgba(124, 29, 38, 0.08);
   --badge-person-text: #7C1D26;
-  --badge-person-border: #EAD0D3;
+  --badge-person-border: rgba(124, 29, 38, 0.20);
 
-  --badge-location-bg: #EDF0F3;
-  --badge-location-text: #2B3D4F;
-  --badge-location-border: #D2DAE2;
+  --badge-location-bg: #F3EFE9;
+  --badge-location-text: #433F3A;
+  --badge-location-border: #E5DFD5;
 
-  --badge-event-bg: #FBF6EA;
-  --badge-event-text: #9A742E;
-  --badge-event-border: #E7D5AE;
+  --badge-event-bg: rgba(154, 116, 46, 0.10);
+  --badge-event-text: #7A5B20;
+  --badge-event-border: rgba(154, 116, 46, 0.28);
 
-  --badge-org-bg: #EBF3EE;
+  --badge-org-bg: rgba(31, 87, 63, 0.08);
   --badge-org-text: #1F573F;
-  --badge-org-border: #CBE0D3;
+  --badge-org-border: rgba(31, 87, 63, 0.22);
 
-  --badge-topic-bg: #F1EEF8;
-  --badge-topic-text: #513B82;
-  --badge-topic-border: #DBD3EE;
+  --badge-topic-bg: #F3EFE9;
+  --badge-topic-text: #433F3A;
+  --badge-topic-border: #E5DFD5;
 
-  /* High-Contrast Dark Viewer Frame (for scans & maps) */
-  --color-surface-dark: #141312;
-  --color-surface-dark-card: #1E1C1A;
-  --color-surface-dark-border: #312E2B;
-  --color-surface-dark-text: #EAE6E0;
+  /* High-Contrast Dark Viewer Frame (scans & maps) */
+  --color-surface-dark: #141311;
+  --color-surface-dark-card: #1F1D1A;
+  --color-surface-dark-border: #332F2B;
+  --color-surface-dark-text: #FAF8F5;
 
-  /* Layered Elevation Shadows */
-  --shadow-sm: 0 1px 2px rgba(20, 19, 17, 0.04), 0 1px 3px rgba(20, 19, 17, 0.03);
-  --shadow-md: 0 4px 14px -2px rgba(20, 19, 17, 0.07), 0 2px 6px -1px rgba(20, 19, 17, 0.04);
-  --shadow-lg: 0 12px 28px -6px rgba(20, 19, 17, 0.10), 0 4px 10px -2px rgba(20, 19, 17, 0.04);
-  --shadow-drawer: -6px 0 28px rgba(20, 19, 17, 0.14);
+  /* Fonts */
+  --font-display: 'Newsreader', Georgia, serif;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
 
-  /* Modern Sleek Radii */
-  --radius-xs: 5px;
-  --radius-sm: 8px;
-  --radius-md: 12px;
-  --radius-lg: 16px;
+  /* 4px / 8px Spacing Scale */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --space-14: 56px;
+  --space-16: 64px;
+
+  /* Unified Corner Radii */
+  --radius-xs: 6px;     /* Inner chips & kbd hints */
+  --radius-sm: 8px;     /* Cards, inputs, dropdowns, buttons */
+  --radius-md: 8px;     /* Standardized card/input radius */
+  --radius-lg: 8px;
+  --radius-full: 9999px; /* Status & filter pills */
+
+  /* Subtle Layered Elevation */
+  --shadow-sm: 0 1px 2px rgba(20, 19, 17, 0.04);
+  --shadow-md: 0 4px 12px rgba(20, 19, 17, 0.06), 0 1px 3px rgba(20, 19, 17, 0.04);
+  --shadow-lg: 0 10px 24px rgba(20, 19, 17, 0.08);
+  --shadow-drawer: -4px 0 24px rgba(20, 19, 17, 0.12);
 }
 
-* {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
@@ -76,50 +100,106 @@ html {
 body {
   background-color: var(--color-paper-base);
   color: var(--color-ink-primary);
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-  font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 400;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   min-height: 100vh;
 }
 
-/* Typography Helpers */
+/* Typography Scale */
+h1,
 .font-display {
-  font-family: 'Newsreader', Georgia, serif;
+  font-family: var(--font-display);
   font-optical-sizing: auto;
+}
+
+.h1-display {
+  font-family: var(--font-display);
+  font-size: clamp(2.25rem, 4vw, 3.5rem);
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  color: var(--color-ink-primary);
+}
+
+.h2-section {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 600;
+  line-height: 1.22;
   letter-spacing: -0.015em;
+  color: var(--color-ink-primary);
+}
+
+.h3-card {
+  font-family: var(--font-display);
+  font-size: 1.3125rem;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  color: var(--color-ink-primary);
 }
 
 .font-body {
-  font-family: 'Inter', sans-serif;
+  font-family: var(--font-body);
 }
 
 .font-mono {
-  font-family: 'JetBrains Mono', monospace;
+  font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
 }
 
-/* Layout Utilities */
+.meta-mono {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1.4;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-ink-muted);
+}
+
+.prose-measure {
+  max-width: 68ch;
+  line-height: 1.6;
+  color: var(--color-ink-secondary);
+}
+
+/* Responsive Containers (16px mobile -> 32px desktop, max 1360px) */
 .container-research {
   max-width: 1360px;
   margin: 0 auto;
-  padding: 0 1.75rem;
+  padding: 0 16px;
 }
 
 .container-editorial {
   max-width: 1120px;
   margin: 0 auto;
-  padding: 0 1.75rem;
+  padding: 0 16px;
 }
 
-/* Archival Cards & Panels */
+@media (min-width: 768px) {
+  .container-research,
+  .container-editorial {
+    padding: 0 32px;
+  }
+}
+
+@media (min-width: 1200px) {
+  .container-research {
+    padding: 0 48px;
+  }
+}
+
+/* Surface Components */
 .archival-card {
-  background-color: #FFFFFF;
+  background-color: var(--color-paper-elevated-card);
   border: 1px solid var(--color-paper-border);
   border-radius: var(--radius-md);
   box-shadow: var(--shadow-sm);
-  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+  transition: border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
 }
 
 .archival-card:hover {
@@ -134,22 +214,54 @@ body {
   border-radius: var(--radius-md);
 }
 
-/* Entity Badges */
+/* Standardized Inputs & Search Fields */
+.archival-input,
+.archival-select,
+.archival-textarea {
+  width: 100%;
+  min-height: 42px;
+  padding: 10px 14px;
+  background-color: #FFFFFF;
+  color: var(--color-ink-primary);
+  border: 1px solid var(--color-paper-border);
+  border-radius: var(--radius-md);
+  font-family: var(--font-body);
+  font-size: 0.9375rem;
+  line-height: 1.4;
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.archival-input::placeholder,
+.archival-textarea::placeholder {
+  color: var(--color-ink-muted);
+  opacity: 0.85;
+}
+
+.archival-input:focus,
+.archival-select:focus,
+.archival-textarea:focus {
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: 0;
+  border-color: var(--color-accent-oxblood);
+}
+
+/* Entity Badges & Pills */
 .entity-badge {
   display: inline-flex;
   align-items: center;
-  gap: 0.35rem;
-  padding: 0.2rem 0.55rem;
+  gap: 4px;
+  padding: 4px 8px;
   border-radius: var(--radius-xs);
+  font-family: var(--font-body);
   font-size: 0.75rem;
   font-weight: 500;
-  line-height: 1;
+  line-height: 1.2;
   text-decoration: none;
-  transition: opacity 0.15s ease;
+  transition: opacity 150ms ease, border-color 150ms ease;
 }
 
 .entity-badge:hover {
-  opacity: 0.85;
+  opacity: 0.88;
 }
 
 .entity-person {
@@ -182,20 +294,55 @@ body {
   border: 1px solid var(--badge-topic-border);
 }
 
+.pill-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: var(--radius-full);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.pill-gold {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: var(--radius-full);
+  background-color: var(--color-accent-gold-subtle);
+  color: var(--color-accent-gold);
+  border: 1px solid var(--color-accent-gold-border);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
 /* Buttons */
 .btn-archival {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.5rem;
-  padding: 0.55rem 1.15rem;
-  border-radius: var(--radius-sm);
-  font-size: 0.85rem;
+  gap: 8px;
+  min-height: 40px;
+  padding: 8px 16px;
+  border-radius: var(--radius-md);
+  font-family: var(--font-body);
+  font-size: 0.875rem;
   font-weight: 500;
+  line-height: 1.4;
   cursor: pointer;
-  transition: all 0.15s ease;
+  transition: background-color 150ms ease, border-color 150ms ease, box-shadow 150ms ease;
   text-decoration: none;
   border: 1px solid transparent;
+  white-space: nowrap;
+}
+
+.btn-archival:focus-visible {
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: 2px;
 }
 
 .btn-oxblood {
@@ -209,17 +356,31 @@ body {
 }
 
 .btn-parchment {
-  background-color: var(--color-paper-surface);
+  background-color: #FFFFFF;
   color: var(--color-ink-primary);
   border-color: var(--color-paper-border);
 }
 
 .btn-parchment:hover {
-  background-color: var(--color-paper-elevated);
+  background-color: var(--color-paper-surface);
   border-color: var(--color-paper-border-dark);
 }
 
-/* Shimmer Loading Animation */
+/* Nav Tab Scrollbar Hide & Underline */
+.nav-tabs-scroll {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.nav-tabs-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+/* Skeleton Shimmer */
 @keyframes parchment-shimmer {
   0% {
     background-position: -200% 0;
@@ -233,12 +394,27 @@ body {
   background: linear-gradient(
     90deg,
     var(--color-paper-surface) 25%,
-    var(--color-paper-elevated) 50%,
+    #EAE4DA 50%,
     var(--color-paper-surface) 75%
   );
   background-size: 200% 100%;
-  animation: parchment-shimmer 1.8s infinite;
-  border-radius: var(--radius-xs);
+  animation: parchment-shimmer 1.6s infinite ease-in-out;
+  border-radius: var(--radius-md);
+}
+
+/* Line Clamp Utilities */
+.clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.clamp-3 {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
 
 /* Scrollbars */
