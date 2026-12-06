@@ -223,14 +223,20 @@ class ProcessingService:
 
             await self.embeddings_stage(document_id, chunks)
 
-            # 6. Quality Score
-            quality = 85.0
+            # 6. Calibrated Quality Score (reflects extraction, metadata completeness, and verification)
+            quality = 62.0
+            if len(chunks) > 0:
+                quality += 10.0
+            if enrichment_data:
+                quality += 6.0
             if has_creators:
-                quality += 5.0
+                quality += 4.0
             if has_date:
-                quality += 5.0
+                quality += 4.0
             if len(saved_entities) >= 3:
-                quality += 5.0
+                quality += 4.0
+            if (doc.verification_status or "").upper() == "VERIFIED":
+                quality += 10.0
 
             # 7. Final status transition to READY
             await doc_repo.update_status(

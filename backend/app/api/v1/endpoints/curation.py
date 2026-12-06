@@ -37,22 +37,36 @@ async def list_pending_curation_documents(
     inst_id = auth.institution_id if (auth.is_authenticated and not auth.is_superadmin()) else None
     docs = await svc.get_pending_review_documents(institution_id=inst_id, limit=limit, offset=offset)
 
-    return [
-        {
+    results = []
+    for d in docs:
+        primary_asset = next((a for a in (d.media_assets or []) if a.asset_role == "primary"), None) or (d.media_assets[0] if d.media_assets else None)
+        ordered_chunks = sorted(d.chunks or [], key=lambda c: c.chunk_index)
+        text_preview = "\n\n".join(c.text_content for c in ordered_chunks[:3] if getattr(c, "text_content", None))[:3000]
+        meta = d.doc_metadata
+        results.append({
             "id": str(d.id),
             "title": d.title,
+            "description": d.description,
             "record_type": d.record_type,
             "source": d.source,
+            "source_url": d.source_url,
             "verification_status": d.verification_status,
             "quality_score": float(d.quality_score) if d.quality_score is not None else 0.0,
             "document_version": d.document_version,
-            "has_ai_metadata": bool(d.doc_metadata and d.doc_metadata.ai_metadata),
-            "ai_metadata": d.doc_metadata.ai_metadata if d.doc_metadata else {},
-            "provenance_steps": len(d.doc_metadata.provenance or []) if d.doc_metadata else 0,
+            "creators": (meta.creators if meta and meta.creators else []),
+            "date_raw": meta.date_raw if meta else None,
+            "subjects": (meta.subjects if meta and meta.subjects else []),
+            "chunks_count": len(d.chunks or []),
+            "entities_count": len(d.entities or []),
+            "extracted_text_preview": text_preview,
+            "media_storage_key": primary_asset.storage_key if primary_asset else None,
+            "media_mime_type": primary_asset.mime_type if primary_asset else None,
+            "has_ai_metadata": bool(meta and meta.ai_metadata),
+            "ai_metadata": meta.ai_metadata if meta else {},
+            "provenance_steps": len(meta.provenance or []) if meta else 0,
             "reviews_count": len(d.metadata_reviews or []),
-        }
-        for d in docs
-    ]
+        })
+    return results
 
 
 @router.post(

@@ -13,6 +13,9 @@ import {
   Filter,
   Check,
   RotateCcw,
+  ExternalLink,
+  FileText,
+  BookOpen,
 } from 'lucide-react';
 import {
   fetchPendingCuration,
@@ -201,16 +204,119 @@ export default function CurationQueuePage() {
           {selectedDoc ? (
             <div style={{ display: 'flex', flexDirection: 'column', gap: '1.75rem' }}>
               <div className="archival-panel" style={{ padding: '1.75rem' }}>
-                <div style={{ borderBottom: '1px solid var(--color-paper-border)', paddingBottom: '1rem', marginBottom: '1.25rem' }}>
-                  <div style={{ fontSize: '0.75rem', color: 'var(--color-accent-oxblood)', fontWeight: 600, textTransform: 'uppercase' }}>
-                    Document Under Review
+                <div
+                  style={{
+                    borderBottom: '1px solid var(--color-paper-border)',
+                    paddingBottom: '1rem',
+                    marginBottom: '1.25rem',
+                    display: 'flex',
+                    justifyContent: 'space-between',
+                    alignItems: 'flex-start',
+                    gap: '1rem',
+                    flexWrap: 'wrap',
+                  }}
+                >
+                  <div>
+                    <div style={{ fontSize: '0.75rem', color: 'var(--color-accent-oxblood)', fontWeight: 600, textTransform: 'uppercase' }}>
+                      Document Under Review • {selectedDoc.verification_status}
+                    </div>
+                    <h2 className="font-display" style={{ fontSize: '1.6rem', color: 'var(--color-ink-primary)', margin: '0.25rem 0' }}>
+                      {selectedDoc.title}
+                    </h2>
+                    <div style={{ fontSize: '0.8rem', color: 'var(--color-ink-muted)' }}>
+                      Source: {selectedDoc.source} • Quality Score: {selectedDoc.quality_score}% • Chunks: {selectedDoc.chunks_count ?? 0} • Entities: {selectedDoc.entities_count ?? 0}
+                    </div>
                   </div>
-                  <h2 className="font-display" style={{ fontSize: '1.6rem', color: 'var(--color-ink-primary)', margin: '0.25rem 0' }}>
-                    {selectedDoc.title}
-                  </h2>
-                  <div style={{ fontSize: '0.8rem', color: 'var(--color-ink-muted)' }}>
-                    ID: {selectedDoc.id} • Source: {selectedDoc.source} • Quality Score: {selectedDoc.quality_score}%
+
+                  <div style={{ display: 'flex', gap: '0.6rem', flexWrap: 'wrap' }}>
+                    {selectedDoc.media_storage_key && (
+                      <a
+                        href={
+                          selectedDoc.media_storage_key.startsWith('http://') || selectedDoc.media_storage_key.startsWith('https://')
+                            ? selectedDoc.media_storage_key
+                            : `${process.env.NEXT_PUBLIC_API_URL || ''}/api/v1/media/${selectedDoc.media_storage_key}`
+                        }
+                        target="_blank"
+                        rel="noreferrer"
+                        className="btn-archival btn-oxblood"
+                        style={{ fontSize: '0.8rem', padding: '0.45rem 0.9rem', display: 'inline-flex', alignItems: 'center', gap: '0.35rem' }}
+                      >
+                        <ExternalLink size={14} />
+                        <span>View Original Source File</span>
+                      </a>
+                    )}
+                    <a
+                      href={`/documents/${selectedDoc.id}`}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="btn-archival btn-parchment"
+                      style={{ fontSize: '0.8rem', padding: '0.45rem 0.9rem', display: 'inline-flex', alignItems: 'center', gap: '0.35rem' }}
+                    >
+                      <BookOpen size={14} />
+                      <span>Open Full Record</span>
+                    </a>
                   </div>
+                </div>
+
+                {/* Archival Content & AI Metadata Inspection Panel */}
+                <div
+                  style={{
+                    backgroundColor: '#FFFFFF',
+                    border: '1px solid var(--color-paper-border)',
+                    borderRadius: 'var(--radius-sm)',
+                    padding: '1.15rem 1.25rem',
+                    marginBottom: '1.5rem',
+                  }}
+                >
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', fontSize: '0.78rem', fontWeight: 600, color: 'var(--color-ink-secondary)', textTransform: 'uppercase', letterSpacing: '0.04em', marginBottom: '0.75rem' }}>
+                    <FileText size={14} color="var(--color-accent-oxblood)" />
+                    <span>Extracted File Content &amp; AI Enrichment Preview</span>
+                  </div>
+
+                  {selectedDoc.ai_metadata?.summary && (
+                    <div style={{ marginBottom: '0.9rem', fontSize: '0.86rem', color: 'var(--color-ink-primary)', lineHeight: 1.55 }}>
+                      <strong style={{ color: 'var(--color-accent-oxblood)' }}>AI Summary: </strong>
+                      {selectedDoc.ai_metadata.summary}
+                    </div>
+                  )}
+
+                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: '0.6rem', fontSize: '0.78rem', color: 'var(--color-ink-secondary)', marginBottom: '0.9rem', padding: '0.65rem 0.85rem', backgroundColor: 'var(--color-paper-surface)', borderRadius: 'var(--radius-xs)' }}>
+                    <div><strong>Creators:</strong> {(selectedDoc.creators || []).map((c: any) => c.name).join(', ') || selectedDoc.ai_metadata?.creator || 'Unspecified'}</div>
+                    <div><strong>Date:</strong> {selectedDoc.date_raw || selectedDoc.ai_metadata?.date || 'Undated'}</div>
+                    <div><strong>Period:</strong> {selectedDoc.ai_metadata?.historical_period || 'N/A'}</div>
+                    <div><strong>Topics:</strong> {(selectedDoc.ai_metadata?.topics || selectedDoc.subjects || []).slice(0, 4).join(', ') || 'None'}</div>
+                  </div>
+
+                  {selectedDoc.extracted_text_preview ? (
+                    <div>
+                      <div style={{ fontSize: '0.74rem', fontWeight: 600, color: 'var(--color-ink-muted)', textTransform: 'uppercase', marginBottom: '0.35rem' }}>
+                        Extracted Document Content (First Chunks)
+                      </div>
+                      <pre
+                        style={{
+                          whiteSpace: 'pre-wrap',
+                          wordBreak: 'break-word',
+                          fontFamily: 'Inter, sans-serif',
+                          fontSize: '0.82rem',
+                          lineHeight: 1.6,
+                          color: 'var(--color-ink-secondary)',
+                          backgroundColor: 'var(--color-paper-base)',
+                          border: '1px solid var(--color-paper-border)',
+                          borderRadius: 'var(--radius-xs)',
+                          padding: '0.85rem 1rem',
+                          maxHeight: '220px',
+                          overflowY: 'auto',
+                          margin: 0,
+                        }}
+                      >
+                        {selectedDoc.extracted_text_preview}
+                      </pre>
+                    </div>
+                  ) : (
+                    <p style={{ fontSize: '0.82rem', color: 'var(--color-ink-muted)', margin: 0 }}>
+                      {selectedDoc.description || 'No extracted text preview available.'}
+                    </p>
+                  )}
                 </div>
 
                 {/* Field Selection */}

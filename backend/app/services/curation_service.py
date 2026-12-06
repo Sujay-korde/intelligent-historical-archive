@@ -2,7 +2,7 @@ from datetime import datetime
 import logging
 from typing import Any, Dict, List, Optional
 import uuid
-from sqlalchemy import desc, select
+from sqlalchemy import case, desc, select
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
 
@@ -38,14 +38,20 @@ class HITLCurationService:
         """
         Fetches documents that have AI metadata or unreviewed provenance.
         """
+        priority_order = case(
+            (Document.verification_status.in_(["UNVERIFIED", "PENDING"]), 0),
+            else_=1,
+        )
         stmt = (
             select(Document)
             .options(
                 selectinload(Document.doc_metadata),
                 selectinload(Document.media_assets),
                 selectinload(Document.metadata_reviews),
+                selectinload(Document.chunks),
+                selectinload(Document.entities),
             )
-            .order_by(desc(Document.created_at))
+            .order_by(priority_order, desc(Document.created_at))
         )
         if institution_id:
             stmt = stmt.where(Document.institution_id == institution_id)
@@ -143,6 +149,7 @@ class HITLCurationService:
 
             elif action_upper == "APPROVE":
                 doc.verification_status = "VERIFIED"
+                doc.quality_score = min(100.0, float(doc.quality_score or 85.0) + 10.0)
 
             elif action_upper == "REJECT":
                 doc.verification_status = "DISPUTED"

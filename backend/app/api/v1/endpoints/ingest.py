@@ -6,7 +6,7 @@ from typing import Any, Dict, List, Optional
 
 from fastapi import APIRouter, Depends, File, Form, HTTPException, UploadFile, status
 from pydantic import BaseModel, Field
-from sqlalchemy import text
+from sqlalchemy import func, select, text
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from backend.app.api.deps import (
@@ -15,8 +15,11 @@ from backend.app.api.deps import (
     get_processing_service,
     get_storage_provider,
 )
+from backend.app.models.chunk import DocumentChunk
 from backend.app.models.document import Document
+from backend.app.models.document_entity import DocumentEntity
 from backend.app.repositories.document_repo import DocumentRepository
+from backend.app.services.assessment_service import AssessmentService
 from backend.app.services.ingestion_service import IngestionService
 from backend.app.services.processing_service import ProcessingService
 from ingestion.adapters.internet_archive_adapter import InternetArchiveAdapter
@@ -265,27 +268,56 @@ async def upload_record(
         language=language or "English",
         record_type=record_type,
         media_type=primary_asset.media_type,
+        access_level="PUBLIC",
+        verification_status="UNVERIFIED",
         media_assets=[primary_asset],
     )
 
     doc_repo = DocumentRepository(session)
     document = await doc_repo.create_from_canonical(canonical)
+    # Explicitly ensure deposited record is publicly readable in archive & pending curation
+    document.access_level = "PUBLIC"
+    document.verification_status = "UNVERIFIED"
     await session.commit()
 
     # Trigger Full Processing Pipeline
     chunks_count = 0
     entities_count = 0
-    quality_score = 85.0
+    quality_score = 72.0
     status_val = "READY"
     stage_val = "INDEXED"
 
     try:
         await processing_service.process_document(document.id)
+        session.expire_all()
         target_doc = await doc_repo.get_by_id(document.id)
+        chunks_count = (
+            await session.execute(
+                select(func.count(DocumentChunk.id)).where(DocumentChunk.document_id == document.id)
+            )
+        ).scalar_one() or 0
+        entities_count = (
+            await session.execute(
+                select(func.count(DocumentEntity.id)).where(DocumentEntity.document_id == document.id)
+            )
+        ).scalar_one() or 0
+
+        # Auto-run calibrated framework assessments for the newly deposited record
+        assessment_svc = AssessmentService(session)
+        for fw_code in ("PRUTL", "PASSIONIT", "KALKI", "AIDHARMA"):
+            try:
+                await assessment_svc.trigger_assessment(
+                    document_id=document.id,
+                    framework_code=fw_code,
+                    assessor_id="deposit-auto-evaluator",
+                    assessor_type="HYBRID",
+                    model_version="v1.0-draft",
+                )
+            except Exception as fw_err:
+                logger.warning(f"Auto-assessment {fw_code} skipped for {document.id}: {fw_err}")
+
         if target_doc:
-            chunks_count = len(target_doc.chunks or [])
-            entities_count = len(target_doc.entities or [])
-            quality_score = float(target_doc.quality_score or 90.0)
+            quality_score = float(target_doc.quality_score or 78.0)
             status_val = target_doc.status
             stage_val = target_doc.processing_stage
             doc_obj = target_doc
