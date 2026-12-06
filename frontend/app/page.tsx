@@ -29,62 +29,54 @@ export default function HomePage() {
 
   return (
     <div style={{ paddingBottom: '3rem' }}>
-      {/* Editorial Masthead & Hero */}
+      {/* Editorial Masthead & Hero (Stitch Discovery Hero) */}
       <section
         style={{
-          padding: '5rem 1.5rem 4rem',
+          padding: '56px 16px 48px',
           textAlign: 'center',
           borderBottom: '1px solid var(--color-paper-border)',
-          background: 'radial-gradient(ellipse at 50% 0%, #FFFFFF 0%, var(--color-paper-base) 70%)',
+          backgroundColor: 'var(--color-paper-base)',
         }}
       >
         <div className="container-editorial">
           <div
+            className="pill-gold"
             style={{
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: '0.45rem',
               backgroundColor: 'var(--color-accent-gold-subtle)',
-              color: 'var(--color-accent-gold)',
-              border: '1px solid var(--color-accent-gold-border)',
-              padding: '0.3rem 0.85rem',
-              borderRadius: '999px',
-              fontSize: '0.72rem',
-              fontWeight: 600,
+              color: 'var(--color-accent-gold-on-tint)',
+              borderColor: 'var(--color-accent-gold-border)',
+              marginBottom: '24px',
               textTransform: 'uppercase',
-              letterSpacing: '0.08em',
-              marginBottom: '1.5rem',
+              letterSpacing: '0.04em',
             }}
           >
-            <Sparkles size={12} />
-            <span>Connected Historical Intelligence</span>
+            <Sparkles size={13} color="var(--color-accent-gold)" />
+            <span>
+              Connected Memory · {stats?.documents ?? 100} Indexed Records
+            </span>
           </div>
 
           <h1
-            className="font-display"
+            className="h1-display"
             style={{
-              fontSize: 'clamp(2.4rem, 4.5vw, 3.6rem)',
-              fontWeight: 600,
-              lineHeight: 1.12,
-              color: 'var(--color-ink-primary)',
-              letterSpacing: '-0.02em',
-              maxWidth: '820px',
-              margin: '0 auto 1.25rem',
+              fontWeight: 400,
+              maxWidth: '780px',
+              margin: '0 auto 16px',
             }}
           >
-            History, connected. Knowledge, discoverable.
+            History, connected.
+            <br />
+            Knowledge, discoverable.
           </h1>
 
           <p
+            className="prose-measure"
             style={{
-              fontSize: '1.08rem',
-              lineHeight: 1.7,
-              color: 'var(--color-ink-secondary)',
-              maxWidth: '640px',
-              margin: '0 auto 2.5rem',
+              fontSize: '1.0625rem',
+              margin: '0 auto 32px',
             }}
           >
-            A living research archive connecting classical manuscripts, cultural performances, historical correspondence, and rare maps through dense semantic retrieval and relational knowledge graphs.
+            Query primary manuscripts, cultural performances, diplomatic correspondence, and cartographic plates across a unified semantic index and relational provenance graph.
           </p>
 
           {/* Prominent Archival Omnisearch */}

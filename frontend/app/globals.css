@@ -15,16 +15,19 @@
   --color-ink-muted: #5E5850;
   --color-ink-faint: #5E5850;
 
-  /* 3. Strict Brand & Archival Accents */
+  /* 3. Strict Brand & Archival Accents (Stitch Design System) */
   --color-accent-oxblood: #7C1D26;
-  --color-accent-oxblood-hover: #60141B;
-  --color-accent-oxblood-subtle: rgba(124, 29, 38, 0.08);
+  --color-accent-oxblood-hover: #640917;
+  --color-accent-oxblood-subtle: #FFEDEC;
   --color-focus-ring: rgba(124, 29, 38, 0.20);
 
-  --color-accent-gold: #7A5B20;
+  --color-accent-gold: #7B5813;
   --color-accent-gold-raw: #9A742E;
-  --color-accent-gold-subtle: rgba(154, 116, 46, 0.10);
-  --color-accent-gold-border: rgba(154, 116, 46, 0.28);
+  --color-accent-gold-subtle: #FFEED9;
+  --color-accent-gold-on-tint: #5F4100;
+  --color-accent-gold-border: rgba(154, 116, 46, 0.30);
+
+  --color-paper-border-dark: #CEC5BB;
 
   /* Entity Categories (low-saturation museum taxonomy) */
   --badge-person-bg: rgba(124, 29, 38, 0.08);

@@ -100,46 +100,62 @@ export default function ArchiveSearchInput({
           </button>
         </div>
 
-        {/* Mode Selector & Weight Controls */}
+        {/* Segmented Retrieval Mode Pills & Weight Controls */}
         <div
           style={{
             display: 'flex',
-            justifyContent: 'space-between',
+            justifyContent: showWeights ? 'space-between' : 'center',
             alignItems: 'center',
-            marginTop: '0.6rem',
-            fontSize: '0.8rem',
+            flexWrap: 'wrap',
+            gap: '12px',
+            marginTop: '16px',
+            fontSize: '0.8125rem',
             color: 'var(--color-ink-secondary)',
           }}
         >
-          <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
-            <span style={{ fontWeight: 500, color: 'var(--color-ink-muted)' }}>Retrieval Mode:</span>
+          <div
+            role="radiogroup"
+            aria-label="Retrieval mode"
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '4px',
+              padding: '4px',
+              borderRadius: 'var(--radius-full)',
+              backgroundColor: 'var(--color-paper-surface)',
+              border: '1px solid var(--color-paper-border)',
+            }}
+          >
             {[
-              { id: 'hybrid', label: 'Hybrid (RRF)', desc: 'Fused AI + Exact' },
-              { id: 'semantic', label: 'Semantic AI', desc: 'Dense 768d Vector' },
-              { id: 'keyword', label: 'Exact Keyword', desc: 'PostgreSQL Full-Text' },
-            ].map((mode) => (
-              <label
-                key={mode.id}
-                style={{
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: '0.35rem',
-                  cursor: 'pointer',
-                  fontWeight: searchType === mode.id ? 600 : 400,
-                  color: searchType === mode.id ? 'var(--color-accent-oxblood)' : 'var(--color-ink-secondary)',
-                }}
-              >
-                <input
-                  type="radio"
-                  name="searchType"
-                  value={mode.id}
-                  checked={searchType === mode.id}
-                  onChange={() => setSearchType(mode.id as any)}
-                  style={{ accentColor: 'var(--color-accent-oxblood)' }}
-                />
-                {mode.label}
-              </label>
-            ))}
+              { id: 'hybrid', label: 'Hybrid RRF' },
+              { id: 'semantic', label: 'Semantic AI' },
+              { id: 'keyword', label: 'Exact Keyword' },
+            ].map((mode) => {
+              const active = searchType === mode.id;
+              return (
+                <button
+                  key={mode.id}
+                  type="button"
+                  role="radio"
+                  aria-checked={active}
+                  onClick={() => setSearchType(mode.id as 'hybrid' | 'semantic' | 'keyword')}
+                  style={{
+                    padding: '6px 14px',
+                    borderRadius: 'var(--radius-full)',
+                    border: active ? '1px solid var(--color-paper-border)' : '1px solid transparent',
+                    backgroundColor: active ? '#FFFFFF' : 'transparent',
+                    color: active ? 'var(--color-ink-primary)' : 'var(--color-ink-muted)',
+                    fontFamily: 'var(--font-body)',
+                    fontSize: '0.8125rem',
+                    fontWeight: active ? 600 : 500,
+                    cursor: 'pointer',
+                    transition: 'background-color 120ms ease-out, color 120ms ease-out, border-color 120ms ease-out',
+                  }}
+                >
+                  {mode.label}
+                </button>
+              );
+            })}
           </div>
 
           {showWeights && searchType === 'hybrid' && (
@@ -161,38 +177,43 @@ export default function ArchiveSearchInput({
         </div>
       </form>
 
-      {/* Suggested Queries */}
+      {/* Suggested Inquiries */}
       <div
         style={{
           display: 'flex',
           alignItems: 'center',
-          gap: '0.5rem',
+          justifyContent: showWeights ? 'flex-start' : 'center',
+          gap: '8px',
           flexWrap: 'wrap',
-          marginTop: '0.75rem',
-          fontSize: '0.8rem',
+          marginTop: '16px',
+          fontSize: '0.8125rem',
         }}
       >
-        <span style={{ color: 'var(--color-ink-muted)', fontStyle: 'italic' }}>Suggested Inquiries:</span>
+        <span className="meta-mono" style={{ textTransform: 'uppercase', letterSpacing: '0.04em' }}>
+          Suggested Inquiries:
+        </span>
         {[
+          'Bharatanatyam',
+          'Chhatrapati Shivaji Maharaj',
+          'Indian Independence Act 1947',
           'Civil War union speech',
-          'Henry Ward Beecher',
-          'Abraham Lincoln public services',
-          'Swedish historical maps',
-          'Abolitionist manuscripts',
+          'Chola Dynasty Nataraja',
         ].map((tag) => (
           <button
             key={tag}
             type="button"
             onClick={() => handleSuggestion(tag)}
             style={{
-              background: 'var(--color-paper-surface)',
+              backgroundColor: '#FFFFFF',
               border: '1px solid var(--color-paper-border)',
-              borderRadius: 'var(--radius-xs)',
-              padding: '0.2rem 0.55rem',
+              borderRadius: 'var(--radius-full)',
+              padding: '4px 12px',
               fontSize: '0.75rem',
+              fontFamily: 'var(--font-body)',
+              fontWeight: 500,
               color: 'var(--color-ink-secondary)',
               cursor: 'pointer',
-              transition: 'background 0.15s',
+              transition: 'border-color 120ms ease-out, color 120ms ease-out',
             }}
           >
             {tag}
