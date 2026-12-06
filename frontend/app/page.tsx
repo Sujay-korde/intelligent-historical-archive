@@ -2,9 +2,20 @@
 
 import React, { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { ArrowRight, BookOpen, Map, FileText, Sparkles, ShieldCheck, Database, Layers } from 'lucide-react';
+import Link from 'next/link';
+import { ArrowRight, Database, Layers } from 'lucide-react';
 import ArchiveSearchInput from '../components/ArchiveSearchInput';
 import { ArchiveStats, DocumentSummary, getArchiveStats, listDocuments } from '../lib/api';
+
+function cleanDescription(text?: string | null): string {
+  if (!text) return '';
+  return text
+    .replace(/https?:\/\/\S+/gi, '')
+    .replace(/www\.\S+/gi, '')
+    .replace(/[_|=]{3,}/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
 
 export default function HomePage() {
   const router = useRouter();
@@ -28,11 +39,11 @@ export default function HomePage() {
   };
 
   return (
-    <div style={{ paddingBottom: '3rem' }}>
-      {/* Editorial Masthead & Hero (Stitch Discovery Hero) */}
+    <div style={{ paddingBottom: '4rem' }}>
+      {/* Editorial Masthead & Hero */}
       <section
         style={{
-          padding: '56px 16px 48px',
+          padding: '80px 16px 72px',
           textAlign: 'center',
           borderBottom: '1px solid var(--color-paper-border)',
           backgroundColor: 'var(--color-paper-base)',
@@ -40,28 +51,49 @@ export default function HomePage() {
       >
         <div className="container-editorial">
           <div
-            className="pill-gold"
             style={{
-              backgroundColor: 'var(--color-accent-gold-subtle)',
-              color: 'var(--color-accent-gold-on-tint)',
-              borderColor: 'var(--color-accent-gold-border)',
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '12px',
               marginBottom: '24px',
-              textTransform: 'uppercase',
-              letterSpacing: '0.04em',
             }}
           >
-            <Sparkles size={13} color="var(--color-accent-gold)" />
-            <span>
-              Connected Memory · {stats?.documents ?? 100} Indexed Records
+            <span
+              style={{
+                width: '24px',
+                height: '1px',
+                backgroundColor: 'var(--color-accent-oxblood)',
+                opacity: 0.5,
+              }}
+            />
+            <span
+              className="meta-mono"
+              style={{
+                textTransform: 'uppercase',
+                letterSpacing: '0.1em',
+                color: 'var(--color-accent-oxblood)',
+                fontSize: '0.75rem',
+                fontWeight: 500,
+              }}
+            >
+              Connected Historical Intelligence
             </span>
+            <span
+              style={{
+                width: '24px',
+                height: '1px',
+                backgroundColor: 'var(--color-accent-oxblood)',
+                opacity: 0.5,
+              }}
+            />
           </div>
 
           <h1
             className="h1-display"
             style={{
               fontWeight: 400,
-              maxWidth: '780px',
-              margin: '0 auto 16px',
+              maxWidth: '760px',
+              margin: '0 auto 20px',
             }}
           >
             History, connected.
@@ -73,21 +105,22 @@ export default function HomePage() {
             className="prose-measure"
             style={{
               fontSize: '1.0625rem',
-              margin: '0 auto 32px',
+              margin: '0 auto 40px',
+              color: 'var(--color-ink-secondary)',
             }}
           >
-            Query primary manuscripts, cultural performances, diplomatic correspondence, and cartographic plates across a unified semantic index and relational provenance graph.
+            Explore primary manuscripts, historical speeches, diplomatic correspondence, and cartographic plates across one connected archive.
           </p>
 
-          {/* Prominent Archival Omnisearch */}
-          <div style={{ maxWidth: '720px', margin: '0 auto' }}>
-            <ArchiveSearchInput onSearch={handleSearch} showWeights={false} />
+          {/* Prominent Archival Search */}
+          <div style={{ maxWidth: '680px', margin: '0 auto' }}>
+            <ArchiveSearchInput onSearch={handleSearch} centered={true} />
           </div>
         </div>
       </section>
 
       {/* Selected Curated Archival Objects */}
-      <section className="container-research" style={{ marginTop: '48px' }}>
+      <section className="container-research" style={{ marginTop: '64px' }}>
         <div
           style={{
             display: 'flex',
@@ -100,7 +133,7 @@ export default function HomePage() {
         >
           <h2 className="h2-section">Curated Archival Objects</h2>
 
-          <a
+          <Link
             href="/explore"
             style={{
               color: 'var(--color-accent-oxblood)',
@@ -114,7 +147,7 @@ export default function HomePage() {
           >
             <span>View All Records</span>
             <ArrowRight size={15} />
-          </a>
+          </Link>
         </div>
 
         {/* Curated Cards Grid */}
@@ -126,78 +159,82 @@ export default function HomePage() {
           }}
         >
           {featuredDocs.length > 0 ? (
-            featuredDocs.map((doc) => (
-              <div
-                key={doc.id}
-                className="archival-card"
-                style={{
-                  padding: '24px',
-                  display: 'flex',
-                  flexDirection: 'column',
-                  justifyContent: 'space-between',
-                  minHeight: '200px',
-                }}
-              >
-                <div>
-                  <div
-                    className="meta-mono"
-                    style={{
-                      display: 'flex',
-                      justifyContent: 'space-between',
-                      alignItems: 'center',
-                      textTransform: 'uppercase',
-                      marginBottom: '8px',
-                    }}
-                  >
-                    <span>{doc.record_type}</span>
-                    <span>{doc.source?.replace(/_/g, ' ')}</span>
-                  </div>
-
-                  <a
-                    href={`/documents/${doc.id}`}
-                    className="h3-card clamp-2"
-                    style={{
-                      textDecoration: 'none',
-                      display: 'block',
-                    }}
-                  >
-                    {doc.title}
-                  </a>
-
-                  {doc.description && (
-                    <p
-                      className="clamp-2"
+            featuredDocs.map((doc) => {
+              const snippet = cleanDescription(doc.description);
+              return (
+                <div
+                  key={doc.id}
+                  className="archival-card"
+                  style={{
+                    padding: '24px',
+                    display: 'flex',
+                    flexDirection: 'column',
+                    justifyContent: 'space-between',
+                    minHeight: '200px',
+                  }}
+                >
+                  <div>
+                    <div
+                      className="meta-mono"
                       style={{
-                        fontSize: '0.875rem',
-                        color: 'var(--color-ink-secondary)',
-                        marginTop: '8px',
-                        lineHeight: 1.5,
+                        display: 'flex',
+                        alignItems: 'center',
+                        gap: '8px',
+                        textTransform: 'uppercase',
+                        marginBottom: '10px',
                       }}
                     >
-                      {doc.description}
-                    </p>
-                  )}
-                </div>
+                      <span>{doc.record_type || 'DOCUMENT'}</span>
+                      <span>·</span>
+                      <span>{doc.source?.replace(/_/g, ' ') || 'ARCHIVE'}</span>
+                    </div>
 
-                <div style={{ paddingTop: '12px', borderTop: '1px solid var(--color-paper-border)', marginTop: '16px' }}>
-                  <a
-                    href={`/documents/${doc.id}`}
-                    style={{
-                      color: 'var(--color-accent-oxblood)',
-                      textDecoration: 'none',
-                      fontSize: '0.8125rem',
-                      fontWeight: 500,
-                      display: 'inline-flex',
-                      alignItems: 'center',
-                      gap: '4px',
-                    }}
-                  >
-                    <span>Inspect Record</span>
-                    <ArrowRight size={13} />
-                  </a>
+                    <Link
+                      href={`/documents/${doc.id}`}
+                      className="h3-card clamp-2"
+                      style={{
+                        textDecoration: 'none',
+                        display: 'block',
+                      }}
+                    >
+                      {doc.title}
+                    </Link>
+
+                    {snippet && (
+                      <p
+                        className="clamp-2"
+                        style={{
+                          fontSize: '0.9375rem',
+                          color: 'var(--color-ink-secondary)',
+                          marginTop: '8px',
+                          lineHeight: 1.55,
+                        }}
+                      >
+                        {snippet}
+                      </p>
+                    )}
+                  </div>
+
+                  <div style={{ paddingTop: '12px', borderTop: '1px solid var(--color-paper-border)', marginTop: '16px' }}>
+                    <Link
+                      href={`/documents/${doc.id}`}
+                      style={{
+                        color: 'var(--color-accent-oxblood)',
+                        textDecoration: 'none',
+                        fontSize: '0.8125rem',
+                        fontWeight: 500,
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        gap: '4px',
+                      }}
+                    >
+                      <span>Open Record</span>
+                      <ArrowRight size={13} />
+                    </Link>
+                  </div>
                 </div>
-              </div>
-            ))
+              );
+            })
           ) : (
             /* Fallback Curated Items if initial load */
             <>
@@ -269,9 +306,9 @@ export default function HomePage() {
             Connected directly to institutional archives including the Internet Archive and Library of Congress, preserving original catalog numbers, dates, formats, and high-resolution digital facsimiles.
           </p>
           <div style={{ display: 'flex', gap: '1.5rem', marginTop: '1rem', fontSize: '0.8rem', color: 'var(--color-ink-muted)' }}>
-            <span><strong>{stats?.documents || 2}</strong> Documents</span>
-            <span><strong>{stats?.chunks || 5}</strong> Semantic Chunks</span>
-            <span><strong>{stats?.entities || 2}</strong> Historical Actors</span>
+            <span><strong>{stats?.documents || 2}</strong> Records</span>
+            <span><strong>{stats?.chunks || 5}</strong> Indexed Passages</span>
+            <span><strong>{stats?.entities || 2}</strong> Historical Figures</span>
           </div>
         </div>
 

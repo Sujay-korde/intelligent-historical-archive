@@ -2,7 +2,7 @@
 
 import React from 'react';
 import Link from 'next/link';
-import { BookOpen, FileText, Map, User, Calendar, ExternalLink, ArrowUpRight, Sparkles } from 'lucide-react';
+import { BookOpen, FileText, Map, ArrowRight } from 'lucide-react';
 import { SearchResultItem } from '../lib/api';
 
 interface SearchResultCardProps {
@@ -10,10 +10,43 @@ interface SearchResultCardProps {
   highlightQuery?: string;
 }
 
+function sanitizeArchivalText(raw?: string | null): string {
+  if (!raw) return '';
+  const cleaned = raw
+    .replace(/https?:\/\/\S+/gi, '')
+    .replace(/www\.\S+/gi, '')
+    .replace(/[\w/\\-]+\.(?:pdf|txt|xml|json|jpg|png|tif|mp3|mp4)\b/gi, '')
+    .replace(/[_|=~*#]{3,}/g, ' ')
+    .replace(/[\u0000-\u001F\u007F-\u009F]/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+
+  // If the remaining text is mostly non-letter noise, omit it
+  const letterCount = (cleaned.match(/[a-zA-Z\u0900-\u097F]/g) || []).length;
+  if (cleaned.length > 0 && letterCount / cleaned.length < 0.4) {
+    return '';
+  }
+  return cleaned;
+}
+
+function extractDisplayDate(matchedMetadata?: Record<string, any>): string | null {
+  if (!matchedMetadata) return null;
+  const candidate =
+    matchedMetadata.date_raw ||
+    matchedMetadata.date_start ||
+    matchedMetadata.year ||
+    matchedMetadata.publication_date ||
+    null;
+  if (!candidate) return null;
+  const str = String(candidate).trim();
+  const yearMatch = str.match(/\b(1[0-9]{3}|20[0-2][0-9])\b/);
+  return yearMatch ? yearMatch[1] : str.length <= 16 ? str : null;
+}
+
 export default function SearchResultCard({ item, highlightQuery = '' }: SearchResultCardProps) {
   const doc = item.document;
-  const preview = item.available_preview_information;
-  const scorePercent = Math.round(item.relevance_score * 100);
+  const displayDate = extractDisplayDate(item.matched_metadata);
+  const rawExcerpt = sanitizeArchivalText(item.matching_snippet) || sanitizeArchivalText(doc.description);
 
   // Snippet text highlighter helper
   const renderSnippet = (text: string) => {
@@ -80,7 +113,7 @@ export default function SearchResultCard({ item, highlightQuery = '' }: SearchRe
       className="archival-card"
       style={{
         padding: '24px',
-        marginBottom: '16px',
+        marginBottom: '20px',
         position: 'relative',
         display: 'flex',
         flexDirection: 'column',
@@ -92,59 +125,57 @@ export default function SearchResultCard({ item, highlightQuery = '' }: SearchRe
         className="meta-mono"
         style={{
           display: 'flex',
-          justifyContent: 'space-between',
           alignItems: 'center',
-          gap: '12px',
+          gap: '8px',
           flexWrap: 'wrap',
+          textTransform: 'uppercase',
+          letterSpacing: '0.04em',
         }}
       >
-        <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
-          <span
-            style={{
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: '4px',
-              fontWeight: 500,
-              color: 'var(--color-ink-secondary)',
-              textTransform: 'uppercase',
-            }}
-          >
-            {getFormatIcon(doc.record_type)}
-            {doc.record_type || 'DOCUMENT'}
-          </span>
-          <span>•</span>
-          <span>{doc.source?.replace(/_/g, ' ') || 'ARCHIVE'}</span>
-          {item.page_number && (
-            <>
-              <span>•</span>
-              <span>p. {item.page_number}</span>
-            </>
-          )}
-        </div>
-
-        <span className="pill-gold">{scorePercent}% Match</span>
+        <span
+          style={{
+            display: 'inline-flex',
+            alignItems: 'center',
+            gap: '5px',
+            fontWeight: 500,
+            color: 'var(--color-ink-muted)',
+          }}
+        >
+          {getFormatIcon(doc.record_type)}
+          {doc.record_type || 'DOCUMENT'}
+        </span>
+        <span>·</span>
+        <span>{doc.source?.replace(/_/g, ' ') || 'ARCHIVE'}</span>
+        {displayDate && (
+          <>
+            <span>·</span>
+            <span>{displayDate}</span>
+          </>
+        )}
       </div>
 
-      {/* 2. Crisp Newsreader Title (max 2 lines) */}
+      {/* 2. Crisp Newsreader Title */}
       <div>
         <Link
           href={`/documents/${doc.id}`}
-          className="h3-card clamp-2"
+          className="font-display clamp-2"
           style={{
+            fontSize: '1.375rem',
+            fontWeight: 600,
+            lineHeight: 1.25,
+            letterSpacing: '-0.01em',
+            color: 'var(--color-ink-primary)',
             textDecoration: 'none',
-            display: 'inline-flex',
-            alignItems: 'baseline',
-            gap: '6px',
+            display: 'block',
           }}
         >
-          <span>{doc.title}</span>
-          <ArrowUpRight size={15} color="var(--color-accent-oxblood)" style={{ flexShrink: 0 }} />
+          {doc.title}
         </Link>
 
-        {/* 3. Concise Inter Excerpt */}
-        {(item.matching_snippet || doc.description) && (
+        {/* 3. Clean 2-Line Prose Excerpt in Inter */}
+        {rawExcerpt && (
           <p
-            className="clamp-3"
+            className="clamp-2"
             style={{
               fontSize: '0.9375rem',
               lineHeight: 1.55,
@@ -152,12 +183,12 @@ export default function SearchResultCard({ item, highlightQuery = '' }: SearchRe
               marginTop: '8px',
             }}
           >
-            {renderSnippet(item.matching_snippet || doc.description || '')}
+            {renderSnippet(rawExcerpt)}
           </p>
         )}
       </div>
 
-      {/* 4. Compact Footer Row: Max 3–4 Entity Pills + Action */}
+      {/* 4. Compact Footer Row: Max 3 Entity Tags + Single Quiet Action */}
       <div
         style={{
           display: 'flex',
@@ -170,41 +201,29 @@ export default function SearchResultCard({ item, highlightQuery = '' }: SearchRe
         }}
       >
         <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap' }}>
-          {(item.entities || []).slice(0, 4).map((ent, idx) => (
+          {(item.entities || []).slice(0, 3).map((ent, idx) => (
             <span key={idx} className={`entity-badge ${getEntityClass(ent.entity_type)}`}>
               {ent.name}
             </span>
           ))}
         </div>
 
-        <div style={{ display: 'flex', alignItems: 'center', gap: '16px', marginLeft: 'auto' }}>
-          <Link
-            href={`/connections?document_id=${doc.id}`}
-            style={{
-              fontSize: '0.8125rem',
-              fontWeight: 500,
-              color: 'var(--color-ink-muted)',
-              textDecoration: 'none',
-            }}
-          >
-            View in Graph
-          </Link>
-          <Link
-            href={`/documents/${doc.id}`}
-            style={{
-              fontSize: '0.8125rem',
-              fontWeight: 500,
-              color: 'var(--color-accent-oxblood)',
-              textDecoration: 'none',
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: '4px',
-            }}
-          >
-            <span>Inspect Record</span>
-            <ArrowUpRight size={14} />
-          </Link>
-        </div>
+        <Link
+          href={`/documents/${doc.id}`}
+          style={{
+            fontSize: '0.8125rem',
+            fontWeight: 500,
+            color: 'var(--color-accent-oxblood)',
+            textDecoration: 'none',
+            display: 'inline-flex',
+            alignItems: 'center',
+            gap: '4px',
+            marginLeft: 'auto',
+          }}
+        >
+          <span>Open Record</span>
+          <ArrowRight size={14} />
+        </Link>
       </div>
     </article>
   );

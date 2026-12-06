@@ -1,26 +1,26 @@
 'use client';
 
 import React, { useState } from 'react';
-import { Search, Sparkles, Filter, SlidersHorizontal, ArrowRight, X } from 'lucide-react';
+import { Search, ArrowRight, X } from 'lucide-react';
 
 interface ArchiveSearchInputProps {
   initialQuery?: string;
   initialType?: 'hybrid' | 'semantic' | 'keyword';
   onSearch: (query: string, searchType: 'hybrid' | 'semantic' | 'keyword', semanticWeight: number, keywordWeight: number) => void;
   showWeights?: boolean;
+  centered?: boolean;
 }
 
 export default function ArchiveSearchInput({
   initialQuery = '',
   initialType = 'hybrid',
   onSearch,
-  showWeights = true,
+  showWeights = false,
+  centered = false,
 }: ArchiveSearchInputProps) {
   const [query, setQuery] = useState(initialQuery);
-  const [searchType, setSearchType] = useState<'hybrid' | 'semantic' | 'keyword'>(initialType);
-  const [semanticWeight, setSemanticWeight] = useState(0.7);
-  const [showFilters, setShowFilters] = useState(false);
-
+  const [searchType] = useState<'hybrid' | 'semantic' | 'keyword'>(initialType);
+  const [semanticWeight] = useState(0.7);
   const [focused, setFocused] = useState(false);
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -43,12 +43,12 @@ export default function ArchiveSearchInput({
             display: 'flex',
             alignItems: 'center',
             gap: '8px',
-            minHeight: '48px',
+            minHeight: '52px',
             backgroundColor: '#FFFFFF',
             border: focused ? '1px solid var(--color-accent-oxblood)' : '1px solid var(--color-paper-border)',
             borderRadius: 'var(--radius-md)',
             boxShadow: focused ? '0 0 0 3px var(--color-focus-ring)' : 'var(--shadow-sm)',
-            padding: '6px 6px 6px 14px',
+            padding: '6px 6px 6px 16px',
             transition: 'border-color 150ms ease, box-shadow 150ms ease',
           }}
         >
@@ -100,81 +100,6 @@ export default function ArchiveSearchInput({
           </button>
         </div>
 
-        {/* Segmented Retrieval Mode Pills & Weight Controls */}
-        <div
-          style={{
-            display: 'flex',
-            justifyContent: showWeights ? 'space-between' : 'center',
-            alignItems: 'center',
-            flexWrap: 'wrap',
-            gap: '12px',
-            marginTop: '16px',
-            fontSize: '0.8125rem',
-            color: 'var(--color-ink-secondary)',
-          }}
-        >
-          <div
-            role="radiogroup"
-            aria-label="Retrieval mode"
-            style={{
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: '4px',
-              padding: '4px',
-              borderRadius: 'var(--radius-full)',
-              backgroundColor: 'var(--color-paper-surface)',
-              border: '1px solid var(--color-paper-border)',
-            }}
-          >
-            {[
-              { id: 'hybrid', label: 'Hybrid RRF' },
-              { id: 'semantic', label: 'Semantic AI' },
-              { id: 'keyword', label: 'Exact Keyword' },
-            ].map((mode) => {
-              const active = searchType === mode.id;
-              return (
-                <button
-                  key={mode.id}
-                  type="button"
-                  role="radio"
-                  aria-checked={active}
-                  onClick={() => setSearchType(mode.id as 'hybrid' | 'semantic' | 'keyword')}
-                  style={{
-                    padding: '6px 14px',
-                    borderRadius: 'var(--radius-full)',
-                    border: active ? '1px solid var(--color-paper-border)' : '1px solid transparent',
-                    backgroundColor: active ? '#FFFFFF' : 'transparent',
-                    color: active ? 'var(--color-ink-primary)' : 'var(--color-ink-muted)',
-                    fontFamily: 'var(--font-body)',
-                    fontSize: '0.8125rem',
-                    fontWeight: active ? 600 : 500,
-                    cursor: 'pointer',
-                    transition: 'background-color 120ms ease-out, color 120ms ease-out, border-color 120ms ease-out',
-                  }}
-                >
-                  {mode.label}
-                </button>
-              );
-            })}
-          </div>
-
-          {showWeights && searchType === 'hybrid' && (
-            <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
-              <span style={{ fontSize: '0.75rem', color: 'var(--color-ink-muted)' }}>
-                Signal Bias: {Math.round(semanticWeight * 100)}% AI / {Math.round((1 - semanticWeight) * 100)}% Exact
-              </span>
-              <input
-                type="range"
-                min="0.1"
-                max="0.9"
-                step="0.1"
-                value={semanticWeight}
-                onChange={(e) => setSemanticWeight(parseFloat(e.target.value))}
-                style={{ width: '80px', accentColor: 'var(--color-accent-oxblood)', cursor: 'pointer' }}
-              />
-            </div>
-          )}
-        </div>
       </form>
 
       {/* Suggested Inquiries */}
@@ -182,15 +107,15 @@ export default function ArchiveSearchInput({
         style={{
           display: 'flex',
           alignItems: 'center',
-          justifyContent: showWeights ? 'flex-start' : 'center',
+          justifyContent: centered ? 'center' : 'flex-start',
           gap: '8px',
           flexWrap: 'wrap',
           marginTop: '16px',
           fontSize: '0.8125rem',
         }}
       >
-        <span className="meta-mono" style={{ textTransform: 'uppercase', letterSpacing: '0.04em' }}>
-          Suggested Inquiries:
+        <span className="meta-mono" style={{ textTransform: 'uppercase', letterSpacing: '0.06em', marginRight: '4px' }}>
+          Try:
         </span>
         {[
           'Bharatanatyam',
@@ -203,17 +128,18 @@ export default function ArchiveSearchInput({
             key={tag}
             type="button"
             onClick={() => handleSuggestion(tag)}
+            className="suggestion-pill"
             style={{
               backgroundColor: '#FFFFFF',
               border: '1px solid var(--color-paper-border)',
               borderRadius: 'var(--radius-full)',
-              padding: '4px 12px',
-              fontSize: '0.75rem',
+              padding: '6px 14px',
+              fontSize: '0.8125rem',
               fontFamily: 'var(--font-body)',
               fontWeight: 500,
               color: 'var(--color-ink-secondary)',
               cursor: 'pointer',
-              transition: 'border-color 120ms ease-out, color 120ms ease-out',
+              transition: 'border-color 150ms ease, color 150ms ease, background-color 150ms ease',
             }}
           >
             {tag}

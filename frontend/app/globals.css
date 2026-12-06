@@ -392,6 +392,40 @@ h1,
   display: none;
 }
 
+.suggestion-pill:hover {
+  border-color: var(--color-accent-oxblood) !important;
+  color: var(--color-accent-oxblood) !important;
+  background-color: var(--color-paper-base) !important;
+}
+
+.explore-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+  align-items: start;
+}
+
+@media (min-width: 900px) {
+  .explore-grid {
+    grid-template-columns: 280px 1fr;
+    gap: 32px;
+  }
+}
+
+.detail-split-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 28px;
+  align-items: start;
+}
+
+@media (min-width: 960px) {
+  .detail-split-grid {
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    gap: 40px;
+  }
+}
+
 /* Skeleton Shimmer */
 @keyframes parchment-shimmer {
   0% {

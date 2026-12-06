@@ -2,7 +2,8 @@
 
 import React, { useEffect, useState } from 'react';
 import { useParams, useRouter } from 'next/navigation';
-import { ArrowLeft, BookOpen, Layers, Sparkles, ExternalLink, Calendar, User, Tag, Share2 } from 'lucide-react';
+import Link from 'next/link';
+import { ArrowLeft, Layers, ShieldCheck, ChevronDown, ChevronUp } from 'lucide-react';
 import ArchivalViewer from '../../../components/ArchivalViewer';
 import MetadataProvenance from '../../../components/MetadataProvenance';
 import RecommendationCard from '../../../components/RecommendationCard';
@@ -23,6 +24,7 @@ export default function DocumentDetailPage() {
   const [recommendations, setRecommendations] = useState<RecommendedDocumentItem[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [showVerification, setShowVerification] = useState(false);
 
   useEffect(() => {
     if (!documentId) return;
@@ -125,32 +127,33 @@ export default function DocumentDetailPage() {
       {/* Document Hero Header */}
       <div style={{ marginBottom: '2.5rem' }}>
         <div
+          className="meta-mono"
           style={{
             display: 'flex',
             alignItems: 'center',
-            gap: '0.6rem',
-            fontSize: '0.8rem',
+            gap: '8px',
+            fontSize: '0.75rem',
             color: 'var(--color-ink-muted)',
             textTransform: 'uppercase',
-            letterSpacing: '0.04em',
-            marginBottom: '0.4rem',
+            letterSpacing: '0.06em',
+            marginBottom: '0.5rem',
           }}
         >
           <span style={{ fontWeight: 600, color: 'var(--color-accent-oxblood)' }}>
             {doc.record_type}
           </span>
-          <span>•</span>
-          <span>{doc.source?.replace('_', ' ')}</span>
-          <span>•</span>
+          <span>·</span>
+          <span>{doc.source?.replace(/_/g, ' ')}</span>
+          <span>·</span>
           <span>{pubDate}</span>
         </div>
 
         <h1
           className="font-display"
           style={{
-            fontSize: '2.6rem',
+            fontSize: 'clamp(1.85rem, 3.2vw, 2.6rem)',
             fontWeight: 600,
-            lineHeight: 1.2,
+            lineHeight: 1.18,
             color: 'var(--color-ink-primary)',
             maxWidth: '960px',
           }}
@@ -159,27 +162,20 @@ export default function DocumentDetailPage() {
         </h1>
 
         <p
+          className="font-display"
           style={{
-            fontSize: '1.1rem',
+            fontSize: '1.125rem',
             color: 'var(--color-ink-secondary)',
             marginTop: '0.5rem',
             fontStyle: 'italic',
-            fontFamily: 'Cormorant Garamond, serif',
           }}
         >
           Authored by {authorName}
         </p>
       </div>
 
-      {/* Main 2-Column Split: Hero Scan Viewer (55%) vs Metadata & Provenance (45%) */}
-      <div
-        style={{
-          display: 'grid',
-          gridTemplateColumns: 'minmax(0, 1.2fr) minmax(0, 1fr)',
-          gap: '2.5rem',
-          alignItems: 'start',
-        }}
-      >
+      {/* Main 2-Column Split: Primary Scan / Text Reader vs Archival Metadata */}
+      <div className="detail-split-grid">
         {/* Left: Archival Viewer */}
         <div>
           <ArchivalViewer
@@ -215,24 +211,89 @@ export default function DocumentDetailPage() {
               </div>
             </div>
 
-            <a
+            <Link
               href={`/connections?document_id=${doc.id}`}
               className="btn-archival btn-oxblood"
               style={{ fontSize: '0.8rem', padding: '0.45rem 0.85rem' }}
             >
               Open Network Graph →
-            </a>
+            </Link>
           </div>
         </div>
 
-        {/* Right: Metadata & Provenance Rail */}
+        {/* Right: Archival Metadata & Collapsible Provenance */}
         <div>
           <MetadataProvenance doc={doc} />
         </div>
       </div>
 
-      {/* Analytical Frameworks Multi-Tier Assessment View (PRUTL, PASSIONIT, KALKI, AIDHARMA) */}
-      <FrameworkAssessmentView documentId={documentId} />
+      {/* Progressive Disclosure: Analytical Frameworks & Provenance Verification */}
+      <section
+        style={{
+          marginTop: '3.5rem',
+          border: '1px solid var(--color-paper-border)',
+          borderRadius: 'var(--radius-md)',
+          backgroundColor: '#FFFFFF',
+          overflow: 'hidden',
+        }}
+      >
+        <button
+          type="button"
+          onClick={() => setShowVerification((prev) => !prev)}
+          aria-expanded={showVerification}
+          style={{
+            width: '100%',
+            display: 'flex',
+            justifyContent: 'space-between',
+            alignItems: 'center',
+            padding: '1.25rem 1.5rem',
+            backgroundColor: showVerification ? 'var(--color-paper-surface)' : '#FFFFFF',
+            border: 'none',
+            cursor: 'pointer',
+            textAlign: 'left',
+          }}
+        >
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
+            <ShieldCheck size={18} color="var(--color-accent-oxblood)" />
+            <div>
+              <h2
+                className="font-display"
+                style={{
+                  fontSize: '1.25rem',
+                  fontWeight: 600,
+                  color: 'var(--color-ink-primary)',
+                  lineHeight: 1.25,
+                }}
+              >
+                Verification &amp; Analytical Frameworks
+              </h2>
+              <p style={{ fontSize: '0.8125rem', color: 'var(--color-ink-muted)', marginTop: '2px' }}>
+                Inspect provenance diagnostics, authenticity assessments, and archival integrity checks
+              </p>
+            </div>
+          </div>
+
+          <span
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '0.35rem',
+              fontSize: '0.8125rem',
+              fontWeight: 500,
+              color: 'var(--color-accent-oxblood)',
+            }}
+          >
+            <span>{showVerification ? 'Hide Details' : 'Inspect Details'}</span>
+            {showVerification ? <ChevronUp size={16} /> : <ChevronDown size={16} />}
+          </span>
+        </button>
+
+        {showVerification && (
+          <div style={{ padding: '1.5rem', borderTop: '1px solid var(--color-paper-border)' }}>
+            <FrameworkAssessmentView documentId={documentId} />
+          </div>
+        )}
+      </section>
 
       {/* "Continue Exploring" Related Archival Documents Carousel */}
       {recommendations.length > 0 && (

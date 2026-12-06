@@ -102,15 +102,15 @@ export default function FilterRail({
       <div>
         <h4
           style={{
-            fontSize: '0.8rem',
+            fontSize: '0.75rem',
             fontWeight: 600,
             textTransform: 'uppercase',
-            letterSpacing: '0.05em',
+            letterSpacing: '0.06em',
             color: 'var(--color-ink-muted)',
             marginBottom: '0.6rem',
           }}
         >
-          Archival Custody
+          Collection
         </h4>
         <div style={{ display: 'flex', flexDirection: 'column', gap: '0.35rem' }}>
           {[
@@ -154,15 +154,15 @@ export default function FilterRail({
       <div>
         <h4
           style={{
-            fontSize: '0.8rem',
+            fontSize: '0.75rem',
             fontWeight: 600,
             textTransform: 'uppercase',
-            letterSpacing: '0.05em',
+            letterSpacing: '0.06em',
             color: 'var(--color-ink-muted)',
             marginBottom: '0.6rem',
           }}
         >
-          Historical Period
+          Historical Era
         </h4>
         <div style={{ display: 'flex', flexDirection: 'column', gap: '0.35rem' }}>
           {[
@@ -208,15 +208,15 @@ export default function FilterRail({
       <div>
         <h4
           style={{
-            fontSize: '0.8rem',
+            fontSize: '0.75rem',
             fontWeight: 600,
             textTransform: 'uppercase',
-            letterSpacing: '0.05em',
+            letterSpacing: '0.06em',
             color: 'var(--color-ink-muted)',
             marginBottom: '0.6rem',
           }}
         >
-          Record Format
+          Format
         </h4>
         <div style={{ display: 'flex', flexDirection: 'column', gap: '0.35rem' }}>
           {[

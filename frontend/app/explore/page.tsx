@@ -78,26 +78,28 @@ function ExploreContent() {
   return (
     <div className="container-research" style={{ paddingTop: '2.5rem', paddingBottom: '4rem' }}>
       {/* Top Search & Filter Bar */}
-      <div style={{ marginBottom: '2rem' }}>
-        <div style={{ marginBottom: '0.4rem' }}>
+      <div style={{ marginBottom: '2.5rem' }}>
+        <div style={{ marginBottom: '1.25rem' }}>
           <span
+            className="meta-mono"
             style={{
               fontSize: '0.75rem',
-              fontWeight: 600,
+              fontWeight: 500,
               textTransform: 'uppercase',
-              letterSpacing: '0.05em',
+              letterSpacing: '0.08em',
               color: 'var(--color-accent-oxblood)',
             }}
           >
-            Archival Discovery & Vector Retrieval
+            Historical Archive
           </span>
           <h1
             className="font-display"
             style={{
-              fontSize: '2.2rem',
+              fontSize: '2.25rem',
               fontWeight: 600,
               color: 'var(--color-ink-primary)',
-              marginTop: '0.15rem',
+              marginTop: '0.25rem',
+              lineHeight: 1.15,
             }}
           >
             Explore Historical Records
@@ -108,19 +110,11 @@ function ExploreContent() {
           initialQuery={query}
           initialType={searchType}
           onSearch={handleSearchTrigger}
-          showWeights={true}
         />
       </div>
 
       {/* Main Two-Column Research Grid */}
-      <div
-        style={{
-          display: 'grid',
-          gridTemplateColumns: '300px 1fr',
-          gap: '2rem',
-          alignItems: 'start',
-        }}
-      >
+      <div className="explore-grid">
         {/* Left Column: Faceted Filter Rail */}
         <FilterRail
           filters={filters}
@@ -147,18 +141,19 @@ function ExploreContent() {
             <div>
               {response ? (
                 <span>
-                  Found <strong>{response.total_results}</strong> records for &ldquo;
+                  Showing <strong style={{ color: 'var(--color-ink-primary)' }}>{response.total_results}</strong>{' '}
+                  {response.total_results === 1 ? 'record' : 'records'} for &ldquo;
                   <em style={{ color: 'var(--color-ink-primary)' }}>{response.query}</em>
-                  &rdquo; (in {response.execution_time_ms.toFixed(1)}ms)
+                  &rdquo;
                 </span>
               ) : (
                 <span>Searching archival records...</span>
               )}
             </div>
 
-            <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '0.75rem' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', fontSize: '0.75rem' }}>
               <span>Sorted by:</span>
-              <strong style={{ color: 'var(--color-ink-primary)' }}>Reciprocal Rank Fusion (RRF)</strong>
+              <strong style={{ color: 'var(--color-ink-primary)' }}>Relevance</strong>
             </div>
           </div>
 
@@ -241,7 +236,7 @@ function ExploreContent() {
                   lineHeight: 1.6,
                 }}
               >
-                No historical materials matched all current filter constraints for &ldquo;{query}&rdquo;. Try clearing filters or switching to Semantic AI mode for conceptual matching.
+                No historical materials matched all current filter constraints for &ldquo;{query}&rdquo;. Try clearing filters or broadening your search terms.
               </p>
               <button
                 type="button"

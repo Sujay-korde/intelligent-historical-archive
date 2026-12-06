@@ -1,21 +1,13 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
+import React, { useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { Search, Layers, BookOpen, Compass, Info, UploadCloud, Building2, Edit3, ShieldCheck } from 'lucide-react';
-import { getHealthStatus } from '../lib/api';
 
 export default function GlobalNav() {
   const pathname = usePathname();
   const router = useRouter();
-  const [systemOnline, setSystemOnline] = useState<boolean>(true);
-
-  useEffect(() => {
-    getHealthStatus()
-      .then((h) => setSystemOnline(h?.status === 'healthy' || h?.status === 'ok'))
-      .catch(() => setSystemOnline(false));
-  }, []);
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
@@ -165,8 +157,8 @@ export default function GlobalNav() {
           })}
         </nav>
 
-        {/* Interactive Search Shortcut & Live Status */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexShrink: 0 }}>
+        {/* Interactive Search Shortcut */}
+        <div style={{ display: 'flex', alignItems: 'center', flexShrink: 0 }}>
           <button
             type="button"
             onClick={handleShortcutClick}
@@ -176,7 +168,7 @@ export default function GlobalNav() {
               alignItems: 'center',
               gap: '8px',
               minHeight: '36px',
-              padding: '6px 10px',
+              padding: '6px 12px',
               borderRadius: 'var(--radius-md)',
               border: '1px solid var(--color-paper-border)',
               backgroundColor: '#FFFFFF',
@@ -205,27 +197,6 @@ export default function GlobalNav() {
               ⌘K
             </kbd>
           </button>
-
-          <div
-            className="pill-status"
-            style={{
-              color: systemOnline ? '#1F573F' : 'var(--color-accent-oxblood)',
-              backgroundColor: systemOnline ? 'rgba(31, 87, 63, 0.08)' : 'var(--color-accent-oxblood-subtle)',
-              border: `1px solid ${systemOnline ? 'rgba(31, 87, 63, 0.22)' : 'rgba(124, 29, 38, 0.22)'}`,
-            }}
-            title="PostgreSQL 16 & pgvector Live Engine"
-          >
-            <span
-              style={{
-                width: '6px',
-                height: '6px',
-                borderRadius: 'var(--radius-full)',
-                backgroundColor: systemOnline ? '#1F573F' : 'var(--color-accent-oxblood)',
-                display: 'inline-block',
-              }}
-            />
-            <span>{systemOnline ? 'Live' : 'Offline'}</span>
-          </div>
         </div>
       </div>
     </header>
