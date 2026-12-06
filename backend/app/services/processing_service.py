@@ -84,7 +84,21 @@ class ProcessingService:
                     extracted_content = await processor.extract_content(local_path)
                     file_found = True
 
-        if not file_found or not extracted_content or not (extracted_content.full_text or "").strip():
+        if file_found and extracted_content and (extracted_content.full_text or "").strip():
+            # Prepend canonical title/creator/description header to chunk 0 for cross-lingual & metadata recall
+            header_parts = [f"Title: {doc.title}"]
+            if doc.doc_metadata and doc.doc_metadata.creators:
+                c_str = ", ".join(c.get("name", "") for c in doc.doc_metadata.creators if isinstance(c, dict) and c.get("name"))
+                if c_str:
+                    header_parts.append(f"Creator: {c_str}")
+            if doc.description:
+                header_parts.append(f"Description: {doc.description}")
+            header = "\n".join(header_parts)
+            if doc.title.lower() not in extracted_content.full_text[:400].lower():
+                extracted_content.full_text = f"{header}\n\n{extracted_content.full_text}"
+                if extracted_content.pages:
+                    extracted_content.pages[0].text = f"{header}\n\n{extracted_content.pages[0].text}"
+        elif not file_found or not extracted_content or not (extracted_content.full_text or "").strip():
             # Fallback to structured title, creator, and metadata text
             desc = doc.description or f"Archival document on {doc.title}"
             creator_str = ""

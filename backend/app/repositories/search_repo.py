@@ -130,6 +130,8 @@ class SearchRepository:
             for row in results:
                 doc_id = row.document_id
                 sim = max(0.0, 1.0 - float(row.distance))
+                if sim < 0.55:
+                    continue
                 if doc_id not in candidates or sim > candidates[doc_id].score:
                     candidates[doc_id] = CandidateMatch(
                         document_id=doc_id,
@@ -264,13 +266,18 @@ class SearchRepository:
 
         doc_results = (await self.session.execute(doc_stmt)).scalars().all()
 
-        # Score candidate relevance based on keyword hit count
+        # Score candidate relevance based on exact phrase, token coverage, and field priority
+        q_lower = query_str.strip().lower()
         doc_scores: Dict[uuid.UUID, Dict[str, Any]] = {}
 
         for doc in doc_results:
-            title_hits = sum(1 for tok in tokens if tok in (doc.title or "").lower())
-            desc_hits = sum(1 for tok in tokens if tok in (doc.description or "").lower())
-            score = (title_hits * 2.0) + desc_hits
+            t_lower = (doc.title or "").lower()
+            d_lower = (doc.description or "").lower()
+            title_hits = sum(1 for tok in tokens if tok in t_lower)
+            desc_hits = sum(1 for tok in tokens if tok in d_lower)
+            phrase_bonus = 12.0 if q_lower and q_lower in t_lower else (5.0 if q_lower and q_lower in d_lower else 0.0)
+            coverage_bonus = (title_hits / len(tokens)) * 6.0 if title_hits > 0 else 0.0
+            score = phrase_bonus + coverage_bonus + (title_hits * 4.0) + (desc_hits * 1.5)
             doc_scores[doc.id] = {
                 "score": score,
                 "chunk_index": 0,
@@ -415,6 +422,15 @@ class SearchRepository:
         keyword_candidates: Dict[uuid.UUID, CandidateMatch] = {}
         if request.search_type in ["hybrid", "keyword"]:
             keyword_candidates = await self._keyword_retrieval(request, q_str, auth=auth)
+
+        # Gate weak semantic-only noise so completely unmatched queries return 0 results
+        if request.search_type in ["hybrid", "semantic"] and semantic_candidates:
+            min_uncorroborated_sim = 0.60
+            semantic_candidates = {
+                doc_id: cand
+                for doc_id, cand in semantic_candidates.items()
+                if (doc_id in keyword_candidates) or (cand.score >= min_uncorroborated_sim)
+            }
 
         # 3. Modular Score Fusion & Ranking
         ranked_doc_tuples = self.ranker.rank(

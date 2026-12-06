@@ -42,8 +42,11 @@ class ReciprocalRankFusionRanker(BaseRanker):
         for doc_id in all_doc_ids:
             score = 0.0
             if doc_id in semantic_candidates:
-                sem_rank = semantic_candidates[doc_id].rank
-                score += w_sem / (self.k + sem_rank)
+                sem_cand = semantic_candidates[doc_id]
+                sem_rank = sem_cand.rank
+                # Scale semantic RRF contribution by actual cosine similarity so weak matches don't inflate
+                sim_factor = max(0.0, min(1.0, (sem_cand.score - 0.35) / 0.45))
+                score += (w_sem / (self.k + sem_rank)) * sim_factor
             if doc_id in keyword_candidates:
                 kw_rank = keyword_candidates[doc_id].rank
                 score += w_kw / (self.k + kw_rank)

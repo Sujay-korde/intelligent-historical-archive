@@ -87,9 +87,19 @@ class GeminiEmbeddingProvider(EmbeddingProvider):
             logger.warning("GEMINI_API_KEY not configured. Falling back to mock embeddings.")
             return await self._fallback.embed_texts(texts)
 
+        sem = asyncio.Semaphore(5)
+
+        async def _embed_safe(client: httpx.AsyncClient, t: str) -> List[float]:
+            async with sem:
+                try:
+                    return await self._embed_single(client, t)
+                except Exception as item_err:
+                    logger.warning(f"Gemini single chunk embed failed ({item_err}); using fallback for chunk.")
+                    return (await self._fallback.embed_texts([t]))[0]
+
         try:
             async with httpx.AsyncClient(timeout=30.0) as client:
-                tasks = [self._embed_single(client, t) for t in texts]
+                tasks = [_embed_safe(client, t) for t in texts]
                 return await asyncio.gather(*tasks)
         except Exception as e:
             logger.warning(f"Gemini embed_texts failed ({e}). Falling back to mock embeddings.")
