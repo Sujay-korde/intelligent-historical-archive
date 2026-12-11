@@ -433,30 +433,45 @@ class SearchRepository:
             }
 
         # 3. Modular Score Fusion & Ranking
+        has_post_filters = any([
+            request.creator,
+            request.subject,
+            request.date_start,
+            request.date_end,
+            request.historical_period,
+            request.entity_name,
+        ])
+        rank_limit = max(200, (request.offset + request.limit) * 5) if has_post_filters else max(request.offset + request.limit, 100)
         ranked_doc_tuples = self.ranker.rank(
             semantic_candidates=semantic_candidates,
             keyword_candidates=keyword_candidates,
             semantic_weight=request.semantic_weight,
             keyword_weight=request.keyword_weight,
-            limit=request.limit * 2,  # Fetch extra to account for post-filtering
+            limit=rank_limit,
             offset=0,
         )
 
-        # 4. Result Hydration & Archival Metadata Filtering
-        results: List[SearchResultItem] = []
-        total_matching = 0
-
-        for doc_id, score in ranked_doc_tuples:
-            doc_stmt = (
+        # 4. Batch-hydrate ranked documents to avoid N+1 queries
+        ranked_ids = [doc_id for doc_id, _ in ranked_doc_tuples]
+        docs_by_id: Dict[uuid.UUID, Document] = {}
+        if ranked_ids:
+            docs_stmt = (
                 select(Document)
-                .where(Document.id == doc_id)
+                .where(Document.id.in_(ranked_ids))
                 .options(
                     selectinload(Document.doc_metadata),
                     selectinload(Document.media_assets),
                     selectinload(Document.entities).selectinload(DocumentEntity.entity),
                 )
             )
-            doc = (await self.session.execute(doc_stmt)).scalar_one_or_none()
+            hydrated_docs = (await self.session.execute(docs_stmt)).scalars().all()
+            docs_by_id = {d.id: d for d in hydrated_docs}
+
+        # 5. Archival Metadata Filtering & Result Assembly
+        all_matching_results: List[SearchResultItem] = []
+
+        for doc_id, score in ranked_doc_tuples:
+            doc = docs_by_id.get(doc_id)
             if not doc:
                 continue
 
@@ -468,8 +483,6 @@ class SearchRepository:
             passes, matched_meta = self._matches_post_filters(doc, request)
             if not passes:
                 continue
-
-            total_matching += 1
 
             # Candidate details
             sem_cand = semantic_candidates.get(doc_id)
@@ -554,21 +567,20 @@ class SearchRepository:
                 matching_chunk_index=chunk_idx,
                 page_number=page_num,
             )
-            results.append(result_item)
-
-            if len(results) >= request.limit:
-                break
+            all_matching_results.append(result_item)
 
         elapsed = (time.perf_counter() - start_time) * 1000
+        total_matching = len(all_matching_results)
+        paginated_results = all_matching_results[request.offset : request.offset + request.limit]
 
         return SearchResponse(
             query=request.query,
             search_type=request.search_type,
             total_results=total_matching,
             execution_time_ms=round(elapsed, 2),
-            results=results[request.offset : request.offset + request.limit],
+            results=paginated_results,
             facets={
-                "sources": list({item.source for item in results}),
-                "record_types": list({item.document.record_type for item in results}),
+                "sources": list({item.source for item in all_matching_results}),
+                "record_types": list({item.document.record_type for item in all_matching_results}),
             },
         )

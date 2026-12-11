@@ -38,28 +38,88 @@ export default function KnowledgeGraphView({ initialData, initialFocus = '' }: K
     document: true,
   });
 
-  // Layout simulation
+  // Layout simulation (force-directed settling on data change)
   useEffect(() => {
     if (!initialData || !initialData.nodes) return;
 
     const width = 800;
     const height = 600;
+    const rawEdges = initialData.edges || [];
+    const count = Math.max(initialData.nodes.length, 1);
 
+    // Deterministic initial spiral placement so layouts are stable
     const simNodes: SimNode[] = initialData.nodes.map((n, i) => {
-      const angle = (i / initialData.nodes.length) * 2 * Math.PI;
-      const dist = 140 + (i % 3) * 60;
+      const isDoc = n.group?.toLowerCase() === 'document';
+      const angle = i * 2.399963; // golden angle
+      const dist = isDoc ? 0 : 90 + Math.sqrt(i + 1) * 32;
       return {
         ...n,
-        x: width / 2 + Math.cos(angle) * dist + (Math.random() - 0.5) * 40,
-        y: height / 2 + Math.sin(angle) * dist + (Math.random() - 0.5) * 40,
+        group: isDoc ? 'document' : n.group,
+        x: width / 2 + Math.cos(angle) * dist,
+        y: height / 2 + Math.sin(angle) * dist,
         vx: 0,
         vy: 0,
-        radius: n.group === 'document' ? 24 : 18,
+        radius: isDoc ? 24 : 18,
       };
     });
 
+    const nodeIndex = new Map<string, SimNode>(simNodes.map((n) => [n.id, n]));
+    const repulsion = Math.min(3600, 1800 + count * 18);
+    const springLen = count > 40 ? 110 : 130;
+
+    // Run 100 iterations of force-directed relaxation
+    for (let iter = 0; iter < 100; iter++) {
+      const cooling = 1 - iter / 110;
+
+      for (let i = 0; i < simNodes.length; i++) {
+        const a = simNodes[i];
+        // Center gravity
+        a.vx += (width / 2 - a.x) * 0.012;
+        a.vy += (height / 2 - a.y) * 0.012;
+
+        for (let j = i + 1; j < simNodes.length; j++) {
+          const b = simNodes[j];
+          const dx = a.x - b.x;
+          const dy = a.y - b.y;
+          const distSq = dx * dx + dy * dy + 0.01;
+          const dist = Math.sqrt(distSq);
+          const minSep = a.radius + b.radius + 22;
+          const force = dist < minSep ? (repulsion / distSq) * 1.6 : repulsion / distSq;
+          const fx = (dx / dist) * force;
+          const fy = (dy / dist) * force;
+          a.vx += fx;
+          a.vy += fy;
+          b.vx -= fx;
+          b.vy -= fy;
+        }
+      }
+
+      for (const edge of rawEdges) {
+        const src = nodeIndex.get(edge.source);
+        const tgt = nodeIndex.get(edge.target);
+        if (!src || !tgt) continue;
+        const dx = tgt.x - src.x;
+        const dy = tgt.y - src.y;
+        const dist = Math.sqrt(dx * dx + dy * dy) || 1;
+        const pull = (dist - springLen) * 0.04;
+        const fx = (dx / dist) * pull;
+        const fy = (dy / dist) * pull;
+        src.vx += fx;
+        src.vy += fy;
+        tgt.vx -= fx;
+        tgt.vy -= fy;
+      }
+
+      for (const n of simNodes) {
+        n.vx *= 0.65;
+        n.vy *= 0.65;
+        n.x += Math.max(-25, Math.min(25, n.vx * cooling));
+        n.y += Math.max(-25, Math.min(25, n.vy * cooling));
+      }
+    }
+
     setNodes(simNodes);
-    setEdges(initialData.edges || []);
+    setEdges(rawEdges);
 
     // If initialFocus given, select that node
     if (initialFocus) {
@@ -86,13 +146,12 @@ export default function KnowledgeGraphView({ initialData, initialFocus = '' }: K
       ctx.translate(-canvas.width / 2, -canvas.height / 2);
 
       const visibleNodes = nodes.filter((n) => filterTypes[n.group] !== false);
-      const visibleNodeIds = new Set(visibleNodes.map((n) => n.id));
+      const visibleNodeMap = new Map<string, SimNode>(visibleNodes.map((n) => [n.id, n]));
 
       // Draw Edges
       edges.forEach((edge) => {
-        if (!visibleNodeIds.has(edge.source) || !visibleNodeIds.has(edge.target)) return;
-        const src = nodes.find((n) => n.id === edge.source);
-        const tgt = nodes.find((n) => n.id === edge.target);
+        const src = visibleNodeMap.get(edge.source);
+        const tgt = visibleNodeMap.get(edge.target);
         if (!src || !tgt) return;
 
         const isHighlighted =

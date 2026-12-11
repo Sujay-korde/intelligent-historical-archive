@@ -114,8 +114,9 @@ export default function FilterRail({
         </h4>
         <div style={{ display: 'flex', flexDirection: 'column', gap: '0.35rem' }}>
           {[
+            { id: 'cultural_heritage_archive', label: 'Cultural Heritage Archive' },
             { id: 'internet_archive', label: 'Internet Archive' },
-            { id: 'library_of_congress', label: 'Library of Congress' },
+            { id: 'researcher_deposit', label: 'Researcher Deposit' },
           ].map((src) => {
             const isSelected = filters.source === src.id;
             return (
@@ -166,17 +167,18 @@ export default function FilterRail({
         </h4>
         <div style={{ display: 'flex', flexDirection: 'column', gap: '0.35rem' }}>
           {[
-            'American Civil War',
-            'Antebellum America',
-            'Reconstruction Era',
-            '18th Century Nordic',
+            { id: 'American Civil War', label: 'American Civil War' },
+            { id: 'Post-WWII / Partition of India', label: 'Partition & Independence' },
+            { id: 'Late 19th Century', label: 'Late 19th Century' },
+            { id: '17th Century', label: '17th Century' },
+            { id: 'Late 20th Century', label: 'Late 20th Century' },
           ].map((period) => {
-            const isSelected = filters.historical_period === period;
+            const isSelected = filters.historical_period === period.id;
             return (
               <button
-                key={period}
+                key={period.id}
                 type="button"
-                onClick={() => handleToggle('historical_period', period)}
+                onClick={() => handleToggle('historical_period', period.id)}
                 style={{
                   display: 'flex',
                   alignItems: 'center',
@@ -197,7 +199,7 @@ export default function FilterRail({
                 ) : (
                   <Square size={14} color="var(--color-paper-border-dark)" />
                 )}
-                <span>{period}</span>
+                <span>{period.label}</span>
               </button>
             );
           })}
@@ -222,8 +224,12 @@ export default function FilterRail({
           {[
             { id: 'book', label: 'Book / Pamphlet' },
             { id: 'manuscript', label: 'Manuscript' },
-            { id: 'map', label: 'Cartographic Map' },
+            { id: 'document', label: 'Document' },
             { id: 'audio', label: 'Historical Audio' },
+            { id: 'photograph', label: 'Photograph' },
+            { id: 'map', label: 'Cartographic Map' },
+            { id: 'video', label: 'Video' },
+            { id: 'artwork', label: 'Artwork' },
           ].map((fmt) => {
             const isSelected = filters.record_type === fmt.id;
             return (
@@ -323,17 +329,17 @@ export default function FilterRail({
         </h4>
         <div style={{ display: 'flex', flexDirection: 'column', gap: '0.35rem' }}>
           {[
-            'Henry Ward Beecher',
-            'Abraham Lincoln',
-            'General Ulysses S. Grant',
-            'Mahatma Gandhi',
+            { id: 'Mahatma Gandhi', label: 'Mahatma Gandhi' },
+            { id: 'Lincoln', label: 'Abraham Lincoln' },
+            { id: 'Garrison', label: 'William Lloyd Garrison' },
+            { id: 'Henry Ward Beecher', label: 'Henry Ward Beecher' },
           ].map((ent) => {
-            const isSelected = filters.entity_name === ent;
+            const isSelected = filters.entity_name === ent.id;
             return (
               <button
-                key={ent}
+                key={ent.id}
                 type="button"
-                onClick={() => handleToggle('entity_name', ent)}
+                onClick={() => handleToggle('entity_name', ent.id)}
                 style={{
                   display: 'flex',
                   alignItems: 'center',
@@ -354,7 +360,7 @@ export default function FilterRail({
                 ) : (
                   <Square size={14} color="var(--color-paper-border-dark)" />
                 )}
-                <span>{ent}</span>
+                <span>{ent.label}</span>
               </button>
             );
           })}

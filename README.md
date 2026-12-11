@@ -115,7 +115,7 @@ flowchart TD
     subgraph AuthoritativeDB["Authoritative Persistence (PostgreSQL 16)"]
         DOCS[("documents & document_metadata")]
         CHUNKS[("document_chunks & chunk_embeddings (pgvector)")]
-        GRAPH[("entities (132) & relationships (169)")]
+        GRAPH[("entities & relationships")]
         OUTBOX[("search_outbox (Transactional Outbox)")]
         ASSESS[("assessment_runs & dimension_results")]
         EMBED --> DOCS
@@ -186,7 +186,7 @@ flowchart TD
 - **Search & Indexing**: Elasticsearch 8.x / OpenSearch, PostgreSQL Full-Text Search fallback, Reciprocal Rank Fusion.
 - **AI & Embeddings**: Google Gemini API (`gemini-embedding-001`, 768-dim vectors), `gemini-flash-lite`.
 - **Storage Layer**: Local filesystem vault (streaming with in-flight SHA-256 fixity audits) + AWS S3 / MinIO provider.
-- **Frontend**: Next.js 14 (App Router), React 18, TypeScript, Lucide Icons, Custom Editorial Typography (Cormorant Garamond + Inter).
+- **Frontend**: Next.js 14 (App Router), React 18, TypeScript, Lucide Icons, Editorial Design System (`Newsreader`, `Inter`, `JetBrains Mono`).
 - **Deployment**: Docker, Docker Compose, Vercel, Railway.
 
 ---
@@ -263,10 +263,11 @@ The Next.js frontend is configured for seamless deployment on Vercel:
 cd frontend
 npx vercel
 ```
-Set the following environment variable in your Vercel Project Settings:
+Set the following environment variable in your Vercel Project Settings so Next.js `/api/*` rewrites proxy to your hosted FastAPI backend:
 ```ini
-NEXT_PUBLIC_API_URL=https://your-backend-api-url.com
+BACKEND_INTERNAL_URL=https://your-backend-api-url.com/api/:path*
 ```
+*(Optionally set `NEXT_PUBLIC_API_URL=https://your-backend-api-url.com` to call the backend directly from the browser.)*
 
 ### Containerized Deployment (Docker Compose)
 To spin up PostgreSQL with `pgvector`, the FastAPI backend, and Next.js frontend together:

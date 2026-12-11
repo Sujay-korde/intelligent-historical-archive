@@ -4,6 +4,7 @@ from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
 
+from backend.app.models.document import Document
 from backend.app.models.document_entity import DocumentEntity
 from backend.app.models.entity import Entity
 from backend.app.models.relationship import Relationship
@@ -108,6 +109,20 @@ class EntityRepository:
 
         if document_id:
             # Document-centric subgraph
+            doc_stmt = select(Document).where(Document.id == document_id)
+            doc_obj = (await self.session.execute(doc_stmt)).scalar_one_or_none()
+            doc_label = (doc_obj.title[:48] + "…") if doc_obj and len(doc_obj.title) > 48 else (doc_obj.title if doc_obj else "Document")
+            doc_id_str = str(document_id)
+            nodes.append(
+                GraphNode(
+                    id=doc_id_str,
+                    label=doc_label,
+                    group="document",
+                    metadata={"full_title": doc_obj.title if doc_obj else "Document"},
+                )
+            )
+            seen_nodes.add(doc_id_str)
+
             entities = await self.get_entities_for_document(document_id)
             for ent in entities:
                 ent_id = str(ent.id)
@@ -121,18 +136,6 @@ class EntityRepository:
                         )
                     )
                     seen_nodes.add(ent_id)
-
-                # Connect document node
-                doc_id_str = str(document_id)
-                if doc_id_str not in seen_nodes:
-                    nodes.append(
-                        GraphNode(
-                            id=doc_id_str,
-                            label="Document",
-                            group="DOCUMENT",
-                        )
-                    )
-                    seen_nodes.add(doc_id_str)
 
                 edges.append(
                     GraphEdge(
