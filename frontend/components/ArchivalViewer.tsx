@@ -93,11 +93,16 @@ export default function ArchivalViewer({
   let mediaUrl: string | null = null;
   if (rawKey) {
     if (rawKey.startsWith('http://') || rawKey.startsWith('https://')) {
-      mediaUrl = rawKey;
+      mediaUrl = primaryAsset?.id
+        ? `${API_BASE}/api/v1/media/by-asset/${primaryAsset.id}`
+        : rawKey;
     } else if (rawKey.startsWith('/api/v1/media/')) {
-      mediaUrl = `${API_BASE}${rawKey}`;
+      const suffix = rawKey.slice('/api/v1/media/'.length);
+      const encodedSuffix = suffix.split('/').map((seg) => encodeURIComponent(seg)).join('/');
+      mediaUrl = `${API_BASE}/api/v1/media/${encodedSuffix}`;
     } else {
-      mediaUrl = `${API_BASE}/api/v1/media/${rawKey}`;
+      const encodedKey = rawKey.replace(/^\/+/, '').split('/').map((seg) => encodeURIComponent(seg)).join('/');
+      mediaUrl = `${API_BASE}/api/v1/media/${encodedKey}`;
     }
   } else if (primaryAsset?.access_url) {
     mediaUrl = primaryAsset.access_url;
