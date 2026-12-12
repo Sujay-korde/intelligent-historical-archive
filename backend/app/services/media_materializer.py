@@ -6,11 +6,13 @@ Ensures every authorized document record remains viewable in Primary Scan even
 on ephemeral container storage (e.g. Railway) where pre-seeded binary assets
 under storage/data/ are not bundled into the container image.
 """
+import asyncio
 import base64
-import html
 import logging
+import os
 import struct
 import textwrap
+import unicodedata
 from pathlib import Path
 from typing import Optional
 
@@ -164,56 +166,87 @@ def _extract_document_fields(doc: Document) -> dict:
     }
 
 
+def _to_pdf_safe_text(text: str) -> str:
+    """Normalizes Unicode punctuation and diacritics to clean ASCII/Latin-1 for fast Base14 PDF rendering."""
+    replacements = {
+        "\u2014": "--",
+        "\u2013": "-",
+        "\u2018": "'",
+        "\u2019": "'",
+        "\u201c": '"',
+        "\u201d": '"',
+        "\u2026": "...",
+        "\u00a0": " ",
+    }
+    for src, dst in replacements.items():
+        text = text.replace(src, dst)
+    return unicodedata.normalize("NFKD", text).encode("latin-1", "ignore").decode("latin-1")
+
+
 def generate_archival_pdf(dest: Path, doc: Document) -> None:
-    """Renders a multi-page Unicode-safe archival folio PDF from document metadata and chunks."""
+    """Renders a fast, compact multi-page archival folio PDF from document metadata and chunks."""
     dest.parent.mkdir(parents=True, exist_ok=True)
     fields = _extract_document_fields(doc)
 
-    # Cap body size so huge documents still render rapidly on first request
-    body_text = fields["body_text"][:120_000]
-    paragraphs_html = "".join(
-        f"<p>{html.escape(p.strip())}</p>"
-        for p in body_text.split("\n\n")
-        if p.strip()
+    pdf = pymupdf.open()
+    page = pdf.new_page(width=595, height=842)  # A4
+    y = 56
+
+    page.insert_text(
+        (50, y),
+        "THE INTELLIGENT HISTORICAL ARCHIVE -- ARCHIVAL FOLIO",
+        fontsize=9,
+        color=(0.48, 0.11, 0.15),
     )
-    if not paragraphs_html:
-        paragraphs_html = f"<p>{html.escape(doc.description or doc.title or '')}</p>"
+    y += 24
 
-    story_html = f"""
-    <div style="font-family: sans-serif; color: #1C1917; line-height: 1.55;">
-      <div style="font-size: 8.5pt; letter-spacing: 0.08em; color: #7C1D26; font-weight: bold; margin-bottom: 6pt;">
-        THE INTELLIGENT HISTORICAL ARCHIVE &mdash; ARCHIVAL FOLIO
-      </div>
-      <h1 style="font-family: serif; font-size: 17pt; color: #141311; margin: 0 0 8pt 0;">
-        {html.escape(doc.title or "Untitled Archival Record")}
-      </h1>
-      <div style="border-top: 1px solid #D5CEC2; border-bottom: 1px solid #E5DFD5; padding: 8pt 0; margin-bottom: 14pt; font-size: 9pt; color: #4A453F;">
-        <div><b>Source:</b> {html.escape(str(doc.source))} ({html.escape(str(doc.source_id))}) &nbsp;|&nbsp; <b>Format:</b> {html.escape(str(doc.record_type or "document").upper())}</div>
-        <div><b>Creators / Custodians:</b> {html.escape(fields["creators"])} &nbsp;|&nbsp; <b>Date:</b> {html.escape(fields["date_str"])}</div>
-        <div><b>Subjects:</b> {html.escape(fields["subjects"])} &nbsp;|&nbsp; <b>License:</b> {html.escape(doc.license or "Archival Commons")}</div>
-      </div>
-      <div style="font-family: serif; font-size: 10.5pt; color: #1C1917;">
-        {paragraphs_html}
-      </div>
-    </div>
-    """
+    safe_title = _to_pdf_safe_text(doc.title or "Untitled Archival Record")
+    for line in textwrap.wrap(safe_title, width=56)[:4]:
+        page.insert_text((50, y), line, fontsize=15.5, color=(0.08, 0.07, 0.06))
+        y += 21
 
-    story = pymupdf.Story(html=story_html)
-    mediabox = pymupdf.paper_rect("a4")
-    where = mediabox + (48, 48, -48, -48)
+    y += 6
+    page.draw_line((50, y), (545, y), color=(0.8, 0.76, 0.7), width=0.8)
+    y += 16
 
-    writer = pymupdf.DocumentWriter(str(dest))
-    max_pages = 40
-    page_num = 0
-    while page_num < max_pages:
-        dev = writer.begin_page(mediabox)
-        more, _ = story.place(where)
-        story.draw(dev, pymupdf.Identity)
-        writer.end_page()
-        page_num += 1
-        if not more:
+    meta_lines = [
+        f"Source Collection: {doc.source} ({doc.source_id})",
+        f"Record Format: {str(doc.record_type or 'document').upper()}",
+        f"Creators / Custodians: {fields['creators']}",
+        f"Date: {fields['date_str']}",
+        f"Subjects: {fields['subjects']}",
+        f"License: {doc.license or 'Archival Commons'}",
+    ]
+    for ml in meta_lines:
+        for wline in textwrap.wrap(_to_pdf_safe_text(ml), width=84):
+            page.insert_text((50, y), wline, fontsize=9.5, color=(0.28, 0.25, 0.22))
+            y += 13.5
+
+    y += 10
+    page.draw_line((50, y), (545, y), color=(0.88, 0.85, 0.8), width=0.5)
+    y += 18
+
+    body_text = _to_pdf_safe_text(fields["body_text"][:35_000])
+    max_pages = 20
+    page_count = 1
+    for para in body_text.split("\n"):
+        wrapped = textwrap.wrap(para, width=84) if para.strip() else [""]
+        for wline in wrapped:
+            if y > 785:
+                if page_count >= max_pages:
+                    break
+                page = pdf.new_page(width=595, height=842)
+                page_count += 1
+                y = 56
+            page.insert_text((50, y), wline, fontsize=10.5, color=(0.12, 0.11, 0.10))
+            y += 14.5
+        if page_count >= max_pages and y > 785:
             break
-    writer.close()
+
+    tmp_dest = dest.with_suffix(dest.suffix + ".tmp")
+    pdf.save(str(tmp_dest), deflate=True)
+    pdf.close()
+    os.replace(tmp_dest, dest)
 
 
 def generate_archival_image(dest: Path, doc: Document) -> None:

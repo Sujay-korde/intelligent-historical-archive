@@ -1,3 +1,4 @@
+import asyncio
 import mimetypes
 import uuid
 from pathlib import Path
@@ -68,7 +69,7 @@ async def _authorize_and_serve_asset(
             )
             full_doc = (await session.execute(doc_stmt)).scalar_one_or_none() or asset_row.document
             try:
-                materialize_asset_to_path(file_path, asset_row, full_doc)
+                await asyncio.to_thread(materialize_asset_to_path, file_path, asset_row, full_doc)
             except Exception as exc:
                 raise HTTPException(
                     status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
